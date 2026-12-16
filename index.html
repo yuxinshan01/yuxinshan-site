@@ -103,29 +103,20 @@
   <!-- ==================== 顶部极简吸顶导航栏 ==================== -->
   <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-hairline">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
+      <div class="flex items-center justify-between gap-4 py-3 sm:py-4">
         <!-- 左侧：站点标识 -->
-        <a href="#overview" class="flex items-baseline gap-2.5 group">
-          <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-ink group-hover:text-trailOrange transition-colors">
+        <a href="#overview" class="flex items-baseline gap-2 sm:gap-2.5 shrink-0 group">
+          <span class="font-serif text-4xl sm:text-5xl font-bold tracking-tight leading-none text-ink whitespace-nowrap group-hover:text-trailOrange transition-colors">
             于新山看世界
           </span>
-          <span class="hidden sm:inline-block font-mono text-[11px] tracking-[0.08em] text-slateInk border-l border-hairline pl-2.5">
+          <span class="text-xs sm:text-sm text-slateInk whitespace-nowrap">（创建测试中）</span>
+          <span class="hidden lg:inline-block font-mono text-[11px] tracking-[0.08em] text-slateInk border-l border-hairline pl-2.5 whitespace-nowrap">
             Steven is thinking
           </span>
         </a>
 
-        <!-- 中间：模块导航（桌面端） -->
-        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium text-slateInk">
-          <a href="#overview" class="nav-link whitespace-nowrap hover:text-ink transition-colors py-1">Now</a>
-          <a href="#trails" class="nav-link whitespace-nowrap hover:text-ink transition-colors py-1">山野大观</a>
-          <a href="#fitness" class="nav-link whitespace-nowrap hover:text-ink transition-colors py-1">体能训练</a>
-          <a href="#gallery" class="nav-link whitespace-nowrap hover:text-ink transition-colors py-1">片刻光影</a>
-          <a href="#articles" class="nav-link whitespace-nowrap hover:text-ink transition-colors py-1">随笔写作</a>
-          <a href="#journal" class="nav-link whitespace-nowrap hover:text-ink transition-colors py-1">AI产品的世界</a>
-        </nav>
-
         <!-- 右侧：状态标签 & 快速搜索按钮 -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3 shrink-0">
           <div class="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-full bg-white border border-hairline text-xs text-slateInk">
             <span class="w-1.5 h-1.5 rounded-full bg-trailOrange animate-pulse"></span>
             <span class="font-mono">NO.2026-12</span>
@@ -147,7 +138,7 @@
       </div>
 
       <!-- 移动端横向滚动导航 -->
-      <nav class="flex lg:hidden items-center gap-5 overflow-x-auto no-scrollbar py-2.5 border-t border-hairline/70 text-xs font-medium text-slateInk">
+      <nav class="flex items-center gap-5 lg:gap-8 overflow-x-auto no-scrollbar py-2.5 border-t border-hairline/70 text-xs lg:text-sm font-medium text-slateInk">
         <a href="#overview" class="whitespace-nowrap hover:text-trailOrange">Now</a>
         <a href="#trails" class="whitespace-nowrap hover:text-trailOrange">山野大观</a>
         <a href="#fitness" class="whitespace-nowrap hover:text-trailOrange">体能训练</a>
