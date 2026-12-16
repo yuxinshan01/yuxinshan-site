@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>山野与日常 · FIELD NOTES | 个人户外志与生活记录</title>
+  <title>于新山看世界 · Steven is online | 个人户外志与生活记录</title>
 
   <!-- 引入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -107,21 +107,21 @@
         <!-- 左侧：站点标识 -->
         <a href="#overview" class="flex items-baseline gap-2.5 group">
           <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-ink group-hover:text-trailOrange transition-colors">
-            山野与日常
+            于新山看世界
           </span>
-          <span class="hidden sm:inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-slateInk border-l border-hairline pl-2.5">
-            FIELD NOTES
+          <span class="hidden sm:inline-block font-mono text-[11px] tracking-[0.08em] text-slateInk border-l border-hairline pl-2.5">
+            Steven is online
           </span>
         </a>
 
         <!-- 中间：模块导航（桌面端） -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slateInk">
-          <a href="#overview" class="nav-link hover:text-ink transition-colors py-1">概览</a>
-          <a href="#trails" class="nav-link hover:text-ink transition-colors py-1">越野志</a>
-          <a href="#articles" class="nav-link hover:text-ink transition-colors py-1">文章</a>
-          <a href="#fitness" class="nav-link hover:text-ink transition-colors py-1">健身看板</a>
-          <a href="#gallery" class="nav-link hover:text-ink transition-colors py-1">光影集</a>
-          <a href="#journal" class="nav-link hover:text-ink transition-colors py-1">日记</a>
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium text-slateInk">
+          <a href="#overview" class="nav-link whitespace-nowrap hover:text-ink transition-colors py-1">Now</a>
+          <a href="#trails" class="nav-link whitespace-nowrap hover:text-ink transition-colors py-1">山野大观</a>
+          <a href="#fitness" class="nav-link whitespace-nowrap hover:text-ink transition-colors py-1">体能训练</a>
+          <a href="#gallery" class="nav-link whitespace-nowrap hover:text-ink transition-colors py-1">片刻光影</a>
+          <a href="#articles" class="nav-link whitespace-nowrap hover:text-ink transition-colors py-1">随笔写作</a>
+          <a href="#journal" class="nav-link whitespace-nowrap hover:text-ink transition-colors py-1">AI产品的世界</a>
         </nav>
 
         <!-- 右侧：状态标签 & 快速搜索按钮 -->
@@ -147,167 +147,72 @@
       </div>
 
       <!-- 移动端横向滚动导航 -->
-      <nav class="flex md:hidden items-center gap-5 overflow-x-auto no-scrollbar py-2.5 border-t border-hairline/70 text-xs font-medium text-slateInk">
-        <a href="#overview" class="whitespace-nowrap hover:text-trailOrange">概览</a>
-        <a href="#trails" class="whitespace-nowrap hover:text-trailOrange">越野志</a>
-        <a href="#articles" class="whitespace-nowrap hover:text-trailOrange">文章</a>
-        <a href="#fitness" class="whitespace-nowrap hover:text-trailOrange">健身看板</a>
-        <a href="#gallery" class="whitespace-nowrap hover:text-trailOrange">光影集</a>
-        <a href="#journal" class="whitespace-nowrap hover:text-trailOrange">日记</a>
+      <nav class="flex lg:hidden items-center gap-5 overflow-x-auto no-scrollbar py-2.5 border-t border-hairline/70 text-xs font-medium text-slateInk">
+        <a href="#overview" class="whitespace-nowrap hover:text-trailOrange">Now</a>
+        <a href="#trails" class="whitespace-nowrap hover:text-trailOrange">山野大观</a>
+        <a href="#fitness" class="whitespace-nowrap hover:text-trailOrange">体能训练</a>
+        <a href="#gallery" class="whitespace-nowrap hover:text-trailOrange">片刻光影</a>
+        <a href="#articles" class="whitespace-nowrap hover:text-trailOrange">随笔写作</a>
+        <a href="#journal" class="whitespace-nowrap hover:text-trailOrange">AI产品的世界</a>
       </nav>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
 
-    <!-- ==================== 1. 杂志风首屏 HERO（概览） ==================== -->
+    <!-- ==================== 1. Now：随手拍 ==================== -->
     <section id="overview" class="pt-8 sm:pt-12 pb-14 border-b border-hairline">
-      <!-- 刊头元信息栏 -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-8 border-b border-hairline text-xs text-slateInk font-mono">
-        <span>VOL. 04 / ISSUE 12 · WINTER EDITION</span>
-        <span>HONG KONG &amp; MOUNTAINS · 22.3193° N, 114.1694° E</span>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">NOW</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">此时此刻</h2>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-        <!-- 左侧：本期精选封面故事 (8列) -->
-        <article class="lg:col-span-8 flex flex-col justify-between bg-white border border-hairline rounded-2xl overflow-hidden group">
-          <div class="relative h-64 sm:h-80 lg:h-[360px] overflow-hidden bg-zinc-200">
-            <img
-              src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1400&q=85"
-              alt="秋日山脊越野"
-              onerror="this.src='https://placehold.co/1200x600/27272A/FAF9F6?text=AUTUMN+TRAIL+RUNNING'"
-              class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700"
-            />
-            <div class="absolute top-4 left-4 flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-ink/85 backdrop-blur-sm text-white font-mono text-[11px] tracking-wider uppercase">
-                COVER STORY
-              </span>
-              <span class="px-2.5 py-1 rounded-md bg-trailOrange text-white font-mono text-[11px] tracking-wider">
-                30.4 KM · +1,520M
-              </span>
-            </div>
-          </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div id="nowFeatured" class="lg:col-span-8"></div>
 
-          <div class="p-6 sm:p-8 flex flex-col justify-between flex-1">
-            <div>
-              <div class="flex items-center gap-3 text-xs text-slateInk font-mono mb-3">
-                <span>2026.11.18</span>
-                <span>·</span>
-                <span class="text-trailOrange font-sans font-medium">户外思考</span>
-                <span>·</span>
-                <span>阅读约 6 分钟</span>
-              </div>
-              <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-ink leading-snug mb-3">
-                在海拔一千米之上，重新校准日常的呼吸频率
-              </h1>
-              <p class="text-sm sm:text-base text-slateInk leading-relaxed line-clamp-3">
-                当城市里的日程表被切分成以半小时为单位的碎片，一场持续四小时的山地越野跑像是一次彻底的系统重启。穿过晨雾笼罩的竹海与碎石防火道，双脚只负责寻找下一个稳固的落点，思绪反而获得了久违的留白。
-              </p>
-            </div>
+        <form id="nowForm" class="lg:col-span-4 bg-white border border-hairline rounded-2xl p-5 sm:p-6">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-slateInk">NEW NOTE</p>
+          <h3 class="font-serif text-lg font-bold text-ink mt-1 mb-4">记一条 Now</h3>
 
-            <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
-              <button
-                onclick="openArticleModal(1)"
-                class="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-trailOrange transition-colors"
-              >
-                <span>阅读封面全文</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M5 12h14M12 5l7 7-7 7"></path>
-                </svg>
-              </button>
-              <span class="font-mono text-xs text-slateInk">PHOTO / LEICA Q3</span>
-            </div>
-          </div>
-        </article>
+          <label class="block text-xs text-slateInk mb-3">
+            照片
+            <input id="nowPhoto" type="file" accept="image/*" class="mt-1.5 block w-full text-xs text-ink file:mr-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-paper file:text-ink file:font-medium" />
+          </label>
+          <img id="nowPreview" alt="" class="hidden w-full h-36 object-cover rounded-xl mb-3 border border-hairline" />
 
-        <!-- 右侧：年度核心运动数据卡片 (4列) -->
-        <aside class="lg:col-span-4 flex flex-col justify-between bg-white border border-hairline rounded-2xl p-6 sm:p-7">
-          <div>
-            <div class="flex items-center justify-between pb-4 mb-6 border-b border-hairline">
-              <div>
-                <p class="font-mono text-[11px] uppercase tracking-widest text-slateInk">ANNUAL TELEMETRY</p>
-                <h2 class="font-serif text-xl font-bold text-ink mt-0.5">2026 年度运动档案</h2>
-              </div>
-              <span class="w-8 h-8 rounded-full bg-trailOrangeLight text-trailOrange flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-                </svg>
-              </span>
-            </div>
-
-            <!-- 4项核心数据网格 -->
-            <div class="grid grid-cols-2 gap-4">
-              <div class="p-4 rounded-xl bg-paper border border-hairline/80">
-                <p class="text-xs text-slateInk mb-1">年度累计跑量</p>
-                <div class="flex items-baseline gap-1">
-                  <span id="heroDistance" class="font-mono text-2xl sm:text-3xl font-semibold text-ink tabular-nums">1,482</span>
-                  <span class="font-mono text-xs text-trailOrange font-medium">km</span>
-                </div>
-                <p class="font-mono text-[10px] text-slateInk mt-1.5">目标 1,600 km</p>
-              </div>
-
-              <div class="p-4 rounded-xl bg-paper border border-hairline/80">
-                <p class="text-xs text-slateInk mb-1">累计海拔爬升</p>
-                <div class="flex items-baseline gap-1">
-                  <span id="heroElevation" class="font-mono text-2xl sm:text-3xl font-semibold text-ink tabular-nums">38,450</span>
-                  <span class="font-mono text-xs text-trailOrange font-medium">m</span>
-                </div>
-                <p class="font-mono text-[10px] text-slateInk mt-1.5">≈ 4.3 座珠峰</p>
-              </div>
-
-              <div class="p-4 rounded-xl bg-paper border border-hairline/80">
-                <p class="text-xs text-slateInk mb-1">训练打卡天数</p>
-                <div class="flex items-baseline gap-1">
-                  <span id="heroDays" class="font-mono text-2xl sm:text-3xl font-semibold text-ink tabular-nums">214</span>
-                  <span class="font-mono text-xs text-slateInk">天</span>
-                </div>
-                <p class="font-mono text-[10px] text-trailOrange mt-1.5">连续 6 天活跃</p>
-              </div>
-
-              <div class="p-4 rounded-xl bg-paper border border-hairline/80">
-                <p class="text-xs text-slateInk mb-1">归档文章与笔记</p>
-                <div class="flex items-baseline gap-1">
-                  <span class="font-mono text-2xl sm:text-3xl font-semibold text-ink tabular-nums">42</span>
-                  <span class="font-mono text-xs text-slateInk">篇</span>
-                </div>
-                <p class="font-mono text-[10px] text-slateInk mt-1.5">Markdown 本地同步</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- 个人简介与快捷跳转 -->
-          <div class="mt-6 pt-5 border-t border-hairline">
-            <p class="text-xs text-slateInk leading-relaxed mb-4">
-              你好，我是林野。一名常驻华南的业余越野跑者与文字记录者。这座数字花园在笔记本上用 Markdown 维护，存放着我的山野轨迹、训练日志与光影碎片。
-            </p>
-            <div class="flex items-center gap-2">
-              <a
-                href="#trails"
-                class="flex-1 text-center py-2 px-3 rounded-lg bg-ink text-white text-xs font-medium hover:bg-trailOrange transition-colors"
-              >
-                探索越野轨迹
-              </a>
-              <a
-                href="#fitness"
-                class="flex-1 text-center py-2 px-3 rounded-lg bg-paper border border-hairline text-ink text-xs font-medium hover:border-ink/40 transition-colors"
-              >
-                查看健身看板
-              </a>
-            </div>
-          </div>
-        </aside>
+          <label class="block text-xs text-slateInk mb-3">
+            短评
+            <textarea id="nowComment" rows="3" required placeholder="写一句就够" class="mt-1.5 w-full px-3 py-2 rounded-xl bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-trailOrange resize-none"></textarea>
+          </label>
+          <label class="block text-xs text-slateInk mb-3">
+            地点
+            <input id="nowPlace" type="text" required placeholder="例如 香港 · 西贡" class="mt-1.5 w-full px-3 py-2 rounded-xl bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-trailOrange" />
+          </label>
+          <label class="block text-xs text-slateInk mb-4">
+            时间
+            <input id="nowTime" type="datetime-local" required class="mt-1.5 w-full px-3 py-2 rounded-xl bg-paper border border-hairline text-sm font-mono text-ink focus:outline-none focus:border-trailOrange" />
+          </label>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-ink text-white text-sm font-medium hover:bg-trailOrange transition-colors">
+            发布到 Now
+          </button>
+          <p class="text-[11px] text-slateInk mt-3 leading-relaxed">新照片保存在这台浏览器里，刷新后还在。</p>
+        </form>
       </div>
+
+      <div id="nowRest" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
     </section>
 
     <!-- ==================== 2. 越野志（Trail Log & 交互式轨迹海拔图） ==================== -->
     <section id="trails" class="py-14 border-b border-hairline">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">01 / TRAIL LOG</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">越野志与海拔剖面</h2>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">01 / SUMMITS &amp; RACES</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">山野大观</h2>
         </div>
         <p class="text-xs sm:text-sm text-slateInk max-w-md">
-          点击下方不同活动卡片，切换对应的路线轨迹与交互式海拔剖面图（在海拔图上滑动鼠标或手指可查看实时里程与坡度）。
+          写下登山或越野比赛。点开一场，看路线、海拔，以及赛后留下的话。
         </p>
       </div>
 
@@ -417,8 +322,9 @@
     <section id="articles" class="py-14 border-b border-hairline">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">02 / EDITORIAL</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">文章与长篇随笔</h2>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">04 / ESSAYS</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">随笔写作</h2>
+          <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">短文配一张图。点开可以读全文。</p>
         </div>
 
         <!-- 标签筛选器 -->
@@ -428,7 +334,7 @@
       </div>
 
       <!-- 极简杂志文章列表 -->
-      <div id="articleList" class="divide-y divide-hairline border-t border-b border-hairline bg-white rounded-2xl px-5 sm:px-8">
+      <div id="articleList" class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <!-- 由 JS 动态渲染 -->
       </div>
     </section>
@@ -437,8 +343,9 @@
     <section id="fitness" class="py-14 border-b border-hairline">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">03 / FITNESS DASHBOARD</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">健身看板与训练节律</h2>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">02 / TRAINING LOG</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">体能训练</h2>
+          <p class="text-xs sm:text-sm text-slateInk mt-2">记下当天练了什么。</p>
         </div>
 
         <!-- 模拟记录今日训练按钮 -->
@@ -449,7 +356,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M12 5v14M5 12h14"></path>
           </svg>
-          <span>模拟记录今日训练</span>
+          <span>记录今日训练</span>
         </button>
       </div>
 
@@ -458,7 +365,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
             <h3 class="font-serif text-lg font-bold text-ink">近 20 周运动打卡热力图</h3>
-            <p class="text-xs text-slateInk mt-0.5">悬停任意方格查看当日训练项目与时长</p>
+            <p class="text-xs text-slateInk mt-0.5">每一格是一天的运动记录，点开可看项目和时长</p>
           </div>
           <!-- 强度色阶图例 -->
           <div class="flex items-center gap-1.5 text-[11px] font-mono text-slateInk">
@@ -480,7 +387,7 @@
 
         <!-- 悬停提示栏（稳定不抖动，兼顾移动端点击） -->
         <div class="mt-4 pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-          <span id="heatmapReadout" class="text-ink">2026-12-16（今日）：尚未记录，点击右上角按钮可模拟打卡</span>
+          <span id="heatmapReadout" class="text-ink">2026-12-16（今日）：尚未记录，点击右上角按钮记下今天的训练</span>
           <span class="text-slateInk">近 140 天出勤率：<strong id="attendanceRate" class="text-trailOrange">76%</strong></span>
         </div>
       </div>
@@ -573,8 +480,9 @@
     <section id="gallery" class="py-14 border-b border-hairline">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">04 / PHOTOGRAPHY</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">光影集</h2>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">03 / PHOTO WORKS</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">片刻光影</h2>
+          <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">发表摄影作品。点开可看拍摄信息和大图。</p>
         </div>
 
         <!-- 相册分类筛选 -->
@@ -592,123 +500,37 @@
     <!-- ==================== 6. 私密日记（Private Journal） ==================== -->
     <section id="journal" class="pt-14">
       <div class="mb-8">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">05 / JOURNAL</p>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">生活碎片与私密日记</h2>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">05 / PRODUCTS</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">AI产品的世界</h2>
+        <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">发布公司正在做的产品。</p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- 左侧：公开生活碎片 (5列) -->
-        <div class="lg:col-span-5 space-y-4">
-          <div class="flex items-center justify-between pb-2 border-b border-hairline">
-            <span class="font-mono text-xs uppercase tracking-wider text-slateInk">PUBLIC FRAGMENTS / 公开碎片</span>
-            <span class="text-xs text-slateInk">3 条近期更新</span>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-white border border-hairline">
-            <div class="flex items-center justify-between text-xs font-mono text-slateInk mb-2">
-              <span>2026.12.14 · 07:15</span>
-              <span class="text-trailOrange">#晨跑</span>
-            </div>
-            <p class="text-sm text-ink leading-relaxed">
-              海滨长廊的风终于有了冬天的凛冽感。跑完 10 公里去转角咖啡店买了一杯热澳白，看着雾气从杯口散开，觉得早起真是一件回报率极高的事。
-            </p>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-white border border-hairline">
-            <div class="flex items-center justify-between text-xs font-mono text-slateInk mb-2">
-              <span>2026.12.09 · 21:40</span>
-              <span class="text-trailOrange">#装备整理</span>
-            </div>
-            <p class="text-sm text-ink leading-relaxed">
-              把今年跑过三场越野赛的旧鞋刷干净收进了鞋盒。鞋底防滑耳齿已经磨平了一半，但上面还留着莫干山和麦理浩径的泥土印记。
-            </p>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-white border border-hairline">
-            <div class="flex items-center justify-between text-xs font-mono text-slateInk mb-2">
-              <span>2026.11.28 · 18:20</span>
-              <span class="text-trailOrange">#阅读</span>
-            </div>
-            <p class="text-sm text-ink leading-relaxed">
-              重读村上春树《当我谈跑步时，我谈些什么》。年轻时觉得他在写自律，现在才明白他写的是如何与时间、与身体的缓慢变化和平共处。
-            </p>
-          </div>
-        </div>
-
-        <!-- 右侧：加密私密日记区 (7列) -->
-        <div class="lg:col-span-7">
-          <div class="flex items-center justify-between pb-2 mb-4 border-b border-hairline">
-            <span class="font-mono text-xs uppercase tracking-wider text-slateInk">ENCRYPTED VAULT / 加密日记</span>
-            <button
-              id="relockJournalBtn"
-              onclick="lockJournal()"
-              class="hidden text-xs font-mono text-slateInk hover:text-trailOrange transition-colors items-center gap-1"
-            >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-              <span>重新上锁</span>
-            </button>
-          </div>
-
-          <!-- 锁屏状态卡片 -->
-          <div id="journalLockScreen" class="bg-white border border-hairline rounded-2xl p-8 sm:p-12 text-center flex flex-col items-center justify-center min-h-[340px]">
-            <div class="w-12 h-12 rounded-2xl bg-paper border border-hairline flex items-center justify-center text-ink mb-5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-            </div>
-            <h3 class="font-serif text-xl font-bold text-ink mb-2">私密日记已加密保护</h3>
-            <p class="text-xs sm:text-sm text-slateInk max-w-sm mb-6 leading-relaxed">
-              这里存放着写给自己的年度复盘与未公开的随笔。<br />
-              （原型体验提示：请输入演示密码 <span class="font-mono font-semibold text-trailOrange bg-trailOrangeLight px-1.5 py-0.5 rounded">2026</span> 解锁）
-            </p>
-
-            <form id="journalUnlockForm" class="flex items-center gap-2 w-full max-w-xs">
-              <input
-                id="journalPasswordInput"
-                type="password"
-                placeholder="输入访问密码..."
-                class="flex-1 px-4 py-2.5 rounded-xl bg-paper border border-hairline text-sm font-mono focus:outline-none focus:border-trailOrange transition-colors"
-                autocomplete="off"
-              />
-              <button
-                type="submit"
-                class="px-5 py-2.5 rounded-xl bg-ink text-white text-sm font-medium hover:bg-trailOrange transition-colors shrink-0"
-              >
-                解锁
-              </button>
-            </form>
-            <p id="journalErrorMsg" class="text-xs text-red-500 mt-3 h-4"></p>
-          </div>
-
-          <!-- 解锁后的日记内容 -->
-          <div id="journalUnlockedContent" class="hidden space-y-5 animate-fade-up">
-            <article class="p-6 sm:p-8 rounded-2xl bg-white border border-hairline">
-              <div class="flex items-center justify-between font-mono text-xs text-slateInk mb-3">
-                <span>2026.12.10 · 深夜 23:45 · 书房</span>
-                <span class="px-2 py-0.5 rounded bg-paper border border-hairline text-[10px]">PRIVATE #01</span>
-              </div>
-              <h4 class="font-serif text-lg font-bold text-ink mb-3">关于慢下来这件事，今年终于有了一点实感</h4>
-              <p class="text-sm text-ink/85 leading-loose">
-                前两年总觉得跑得越快、爬升越高，才算没有虚度周末。但今年秋天在武功山遇上大雾，能见度不到十米，被迫放慢脚步走完最后八公里。那一刻突然意识到，山野从来不是用来“征服”的 KPI。把生活和训练都当成一场长距离耐力赛，保留余力，才能走得更远。
-              </p>
-            </article>
-
-            <article class="p-6 sm:p-8 rounded-2xl bg-white border border-hairline">
-              <div class="flex items-center justify-between font-mono text-xs text-slateInk mb-3">
-                <span>2026.11.02 · 雨夜 · 笔记本草稿</span>
-                <span class="px-2 py-0.5 rounded bg-paper border border-hairline text-[10px]">PRIVATE #02</span>
-              </div>
-              <h4 class="font-serif text-lg font-bold text-ink mb-3">写给明年的三个小愿望</h4>
-              <p class="text-sm text-ink/85 leading-loose">
-                第一，无伤完成一场 50 公里以上的越野赛，不在意名次，只在意沿途的风景和赛后的胃口；第二，坚持每周在电脑上写下至少一篇完整的文字，把零散的想法沉淀下来；第三，多带家人去一次徒步，走一条不需要赶时间的缓坡林道。
-              </p>
-            </article>
-          </div>
-        </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <form id="productForm" class="lg:col-span-4 bg-white border border-hairline rounded-2xl p-5 sm:p-6">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-slateInk">PUBLISH</p>
+          <h3 class="font-serif text-lg font-bold text-ink mt-1 mb-4">发布一款产品</h3>
+          <label class="block text-xs text-slateInk mb-3">
+            产品名称
+            <input id="productName" type="text" required placeholder="产品叫什么" class="mt-1.5 w-full px-3 py-2 rounded-xl bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-trailOrange" />
+          </label>
+          <label class="block text-xs text-slateInk mb-3">
+            一句话
+            <input id="productSummary" type="text" required placeholder="它解决什么问题" class="mt-1.5 w-full px-3 py-2 rounded-xl bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-trailOrange" />
+          </label>
+          <label class="block text-xs text-slateInk mb-3">
+            补充说明
+            <textarea id="productDetail" rows="4" placeholder="可以写给谁用、现在做到哪一步" class="mt-1.5 w-full px-3 py-2 rounded-xl bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-trailOrange resize-none"></textarea>
+          </label>
+          <label class="block text-xs text-slateInk mb-4">
+            链接（可选）
+            <input id="productLink" type="url" placeholder="https://" class="mt-1.5 w-full px-3 py-2 rounded-xl bg-paper border border-hairline text-sm font-mono text-ink focus:outline-none focus:border-trailOrange" />
+          </label>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-ink text-white text-sm font-medium hover:bg-trailOrange transition-colors">
+            发布产品
+          </button>
+          <p class="text-[11px] text-slateInk mt-3 leading-relaxed">产品保存在这台浏览器里，刷新后还在。</p>
+        </form>
+        <div id="productList" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
       </div>
     </section>
   </main>
@@ -717,8 +539,8 @@
   <footer class="border-t border-hairline bg-white py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateInk">
       <div class="flex items-center gap-3">
-        <span class="font-serif font-bold text-ink text-sm">山野与日常</span>
-        <span class="font-mono">© 2026 FIELD NOTES</span>
+        <span class="font-serif font-bold text-ink text-sm">于新山看世界</span>
+        <span class="font-mono">© 2026 Steven is online</span>
       </div>
       <p class="font-mono">BUILT WITH AI · MAINTAINED LOCALLY IN MARKDOWN</p>
     </div>
@@ -760,7 +582,7 @@
           </svg>
         </button>
       </div>
-      <p class="text-xs text-slateInk mb-5">选择一项运动类型，热力图、周进度条与年度数据将实时更新：</p>
+      <p class="text-xs text-slateInk mb-5">选择今天的训练，热力图和本周进度会一起更新。</p>
 
       <div class="space-y-2.5">
         <button
@@ -846,7 +668,7 @@
         <input
           id="searchInput"
           type="text"
-          placeholder="搜索文章标题、越野活动或关键词..."
+          placeholder="搜索此时此刻、比赛、随笔或产品..."
           class="flex-1 text-sm bg-transparent focus:outline-none text-ink"
         />
         <button onclick="closeSearchModal()" class="text-xs font-mono text-slateInk px-1.5 py-0.5 border border-hairline rounded">ESC</button>
@@ -875,6 +697,7 @@
     const trailsData = [
       {
         id: 'moganshan',
+        kind: '越野赛',
         title: '莫干山 30K 越野赛',
         date: '2026.10.24',
         location: '浙江德清',
@@ -899,6 +722,7 @@
       },
       {
         id: 'maclehose',
+        kind: '越野拉练',
         title: '香港麦理浩径拉练',
         date: '2026.11.15',
         location: '香港西贡 · 1-3段',
@@ -922,6 +746,7 @@
       },
       {
         id: 'wugongshan',
+        kind: '登山',
         title: '武功山秋日穿越',
         date: '2026.09.19',
         location: '江西萍乡 · 沈子村至龙山村',
@@ -948,6 +773,7 @@
     const articlesData = [
       {
         id: 1,
+        img: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1200&q=80',
         title: '在海拔一千米之上，重新校准日常的呼吸频率',
         date: '2026.11.18',
         category: '户外思考',
@@ -962,6 +788,7 @@
       },
       {
         id: 2,
+        img: 'https://images.unsplash.com/photo-1502224562085-639556652f33?auto=format&fit=crop&w=1200&q=80',
         title: '2026 轻量化越野跑装备清单：什么值得带，什么可以舍弃',
         date: '2026.10.30',
         category: '装备测评',
@@ -975,6 +802,7 @@
       },
       {
         id: 3,
+        img: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1200&q=80',
         title: '低心率有氧跑（MAF）坚持半年后，我的配速与体感变化',
         date: '2026.09.12',
         category: '长跑训练',
@@ -988,6 +816,7 @@
       },
       {
         id: 4,
+        img: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80',
         title: '为什么我决定用笔记本本地 Markdown 维护自己的数字花园',
         date: '2026.08.05',
         category: '生活随笔',
@@ -1127,8 +956,9 @@
             >
               <div class="flex items-center justify-between text-xs font-mono mb-2">
                 <span class="${isActive ? 'text-trailOrange font-semibold' : 'text-slateInk'}">${trail.date}</span>
-                <span class="text-slateInk">${trail.location}</span>
+                <span class="px-1.5 py-0.5 rounded bg-paper border border-hairline text-[10px] text-ink">${trail.kind || '赛记'}</span>
               </div>
+              <p class="text-[11px] text-slateInk mb-2">${trail.location}</p>
               <h3 class="font-serif text-base sm:text-lg font-bold text-ink mb-3">${trail.title}</h3>
               <div class="flex items-center gap-4 font-mono text-xs tabular-nums">
                 <span class="text-ink font-medium">${trail.distance}</span>
@@ -1149,6 +979,7 @@
       renderTrailCards();
 
       // 更新文本信息
+      document.getElementById('trailActiveBadge').textContent = trail.kind || '赛记';
       document.getElementById('trailActiveTitle').textContent = trail.title;
       document.getElementById('trailActiveMeta').textContent = `${trail.date} · ${trail.location} · ${trail.weather}`;
       document.getElementById('trailRouteDesc').textContent = trail.routeDesc;
@@ -1309,26 +1140,21 @@
           (article) => `
           <article
             onclick="openArticleModal(${article.id})"
-            class="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 cursor-pointer group"
+            class="bg-white border border-hairline rounded-2xl overflow-hidden cursor-pointer group"
           >
-            <div class="sm:max-w-2xl">
+            <div class="relative aspect-[16/9] overflow-hidden bg-zinc-200">
+              <img src="${article.img || ''}" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            </div>
+            <div class="p-5">
               <div class="flex items-center gap-3 font-mono text-xs text-slateInk mb-2">
                 <span>${article.date}</span>
                 <span class="px-2 py-0.5 rounded bg-paper border border-hairline text-ink font-sans">${article.category}</span>
                 <span>阅读 ${article.readTime}</span>
               </div>
-              <h3 class="font-serif text-lg sm:text-xl font-bold text-ink group-hover:text-trailOrange transition-colors mb-2">
+              <h3 class="font-serif text-lg font-bold text-ink group-hover:text-trailOrange transition-colors mb-2">
                 ${article.title}
               </h3>
-              <p class="text-sm text-slateInk leading-relaxed line-clamp-2">
-                ${article.excerpt}
-              </p>
-            </div>
-            <div class="shrink-0 flex items-center gap-1.5 text-xs font-medium text-slateInk group-hover:text-trailOrange transition-colors">
-              <span>阅读全文</span>
-              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M5 12h14M12 5l7 7-7 7"></path>
-              </svg>
+              <p class="text-sm text-slateInk leading-relaxed line-clamp-2">${article.excerpt}</p>
             </div>
           </article>
         `
@@ -1342,6 +1168,7 @@
 
       document.getElementById('modalArticleTag').textContent = `${article.category} · ${article.date} · 阅读约 ${article.readTime}`;
       document.getElementById('modalArticleBody').innerHTML = `
+        ${article.img ? `<img src="${article.img}" alt="" class="w-full h-56 sm:h-72 object-cover rounded-xl mb-6" />` : ''}
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug mb-6">${article.title}</h2>
         <div class="space-y-5 text-base text-ink/90 leading-[1.9]">
           ${article.content.map((p) => `<p>${p}</p>`).join('')}
@@ -1397,7 +1224,7 @@
         heatmapDays.push({
           date: dateStr,
           level,
-          label: i === 0 ? '尚未记录，点击右上角按钮可模拟打卡' : w.label,
+          label: i === 0 ? '尚未记录，点右上角记下今天的训练' : w.label,
           isToday: i === 0,
         });
       }
@@ -1534,16 +1361,12 @@
       renderHeatmap();
       showHeatmapDetail(heatmapDays.length - 1);
 
-      // 更新顶部年度统计
-      currentHeroDist += km;
-      currentHeroEle += ele;
       if (!todayLogged) {
         currentHeroDays += 1;
         todayLogged = true;
       }
-      document.getElementById('heroDistance').textContent = currentHeroDist.toLocaleString();
-      document.getElementById('heroElevation').textContent = currentHeroEle.toLocaleString();
-      document.getElementById('heroDays').textContent = currentHeroDays;
+      currentHeroDist += km;
+      currentHeroEle += ele;
 
       // 更新周进度条 & 月度图表
       if (km > 0) {
@@ -1655,32 +1478,252 @@
     }
 
     /* =========================================================================
-       7. 私密日记密码解锁
+       7. Now 此时此刻 & 公司产品（保存在本机浏览器）
        ========================================================================= */
-    document.getElementById('journalUnlockForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = document.getElementById('journalPasswordInput');
-      const err = document.getElementById('journalErrorMsg');
+    const NOW_KEY = 'yxs-now-notes';
+    const PRODUCT_KEY = 'yxs-products';
 
-      if (input.value.trim() === '2026') {
-        err.textContent = '';
-        input.value = '';
-        document.getElementById('journalLockScreen').classList.add('hidden');
-        document.getElementById('journalUnlockedContent').classList.remove('hidden');
-        document.getElementById('relockJournalBtn').classList.remove('hidden');
-        document.getElementById('relockJournalBtn').classList.add('inline-flex');
-        showToast('私密日记已解锁');
-      } else {
-        err.textContent = '密码不正确，请输入演示密码 2026';
+    const nowSeeds = [
+      {
+        id: 'seed-coast',
+        img: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1400&q=80',
+        comment: '海风比昨天硬，跑完手指是凉的。',
+        location: '香港 · 西贡海滨',
+        time: '2026-12-06T07:12',
+      },
+      {
+        id: 'seed-coffee',
+        img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80',
+        comment: '赛后第一杯，热的。',
+        location: '本地 · 街角咖啡馆',
+        time: '2026-11-20T16:05',
+      },
+      {
+        id: 'seed-ridge',
+        img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80',
+        comment: '雾还没散，山脊线刚露出来。',
+        location: '江西 · 武功山',
+        time: '2026-09-19T07:40',
+      },
+    ];
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      }[ch]));
+    }
+
+    function readStore(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
       }
-    });
+    }
 
-    function lockJournal() {
-      document.getElementById('journalUnlockedContent').classList.add('hidden');
-      document.getElementById('journalLockScreen').classList.remove('hidden');
-      document.getElementById('relockJournalBtn').classList.add('hidden');
-      document.getElementById('relockJournalBtn').classList.remove('inline-flex');
-      showToast('日记已重新加密上锁');
+    function writeStore(key, items) {
+      localStorage.setItem(key, JSON.stringify(items));
+    }
+
+    function formatNoteTime(value) {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return value;
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())} · ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    }
+
+    function nowNotes() {
+      return readStore(NOW_KEY)
+        .concat(nowSeeds)
+        .sort((a, b) => String(b.time).localeCompare(String(a.time)));
+    }
+
+    function renderNow() {
+      const notes = nowNotes();
+      const featured = document.getElementById('nowFeatured');
+      const rest = document.getElementById('nowRest');
+      if (!featured || !rest) return;
+      if (notes.length === 0) {
+        featured.innerHTML = '<div class="bg-white border border-hairline rounded-2xl p-10 text-sm text-slateInk">此时此刻还是空的。在右边上传一张照片。</div>';
+        rest.innerHTML = '';
+        return;
+      }
+      const [first, ...others] = notes;
+      featured.innerHTML = nowCard(first, true);
+      rest.innerHTML = others.map((note) => nowCard(note, false)).join('');
+    }
+
+    function nowCard(note, featured) {
+      const removeBtn = note.mine
+        ? `<button type="button" onclick="removeNowNote('${note.id}')" class="text-[11px] font-mono text-slateInk hover:text-trailOrange">删除</button>`
+        : '';
+      if (featured) {
+        return `
+          <article class="bg-white border border-hairline rounded-2xl overflow-hidden">
+            <div class="relative h-64 sm:h-80 lg:h-[360px] bg-zinc-200">
+              <img src="${note.img}" alt="" class="w-full h-full object-cover" />
+              <div class="absolute top-4 left-4 flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-ink/85 backdrop-blur-sm text-white font-mono text-[11px] tracking-wider">Now</span>
+                <span class="px-2.5 py-1 rounded-md bg-trailOrange text-white font-mono text-[11px]">${escapeHtml(note.location)}</span>
+              </div>
+            </div>
+            <div class="p-6 sm:p-8">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <span class="font-mono text-xs text-slateInk">${formatNoteTime(note.time)}</span>
+                ${removeBtn}
+              </div>
+              <p class="font-serif text-xl sm:text-2xl text-ink leading-snug">${escapeHtml(note.comment)}</p>
+            </div>
+          </article>
+        `;
+      }
+      return `
+        <article class="bg-white border border-hairline rounded-2xl overflow-hidden">
+          <div class="aspect-[4/3] bg-zinc-200">
+            <img src="${note.img}" alt="" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-slateInk mb-2">
+              <span>${formatNoteTime(note.time)}</span>
+              ${removeBtn}
+            </div>
+            <p class="text-sm text-ink leading-relaxed">${escapeHtml(note.comment)}</p>
+            <p class="text-[11px] text-trailOrange mt-2">${escapeHtml(note.location)}</p>
+          </div>
+        </article>
+      `;
+    }
+
+    function removeNowNote(id) {
+      writeStore(NOW_KEY, readStore(NOW_KEY).filter((note) => note.id !== id));
+      renderNow();
+      showToast('这条 Now 已删除');
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const maxW = 1400;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error('image'));
+        };
+        img.src = url;
+      });
+    }
+
+    function bindNowForm() {
+      const form = document.getElementById('nowForm');
+      const photo = document.getElementById('nowPhoto');
+      const preview = document.getElementById('nowPreview');
+      const time = document.getElementById('nowTime');
+      if (!form || !photo || !time) return;
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      time.value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      photo.addEventListener('change', () => {
+        const file = photo.files && photo.files[0];
+        if (!file) {
+          preview.classList.add('hidden');
+          return;
+        }
+        preview.src = URL.createObjectURL(file);
+        preview.classList.remove('hidden');
+      });
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const file = photo.files && photo.files[0];
+        const comment = document.getElementById('nowComment').value.trim();
+        const location = document.getElementById('nowPlace').value.trim();
+        if (!file || !comment || !location || !time.value) return;
+        try {
+          const img = await compressImage(file);
+          const notes = readStore(NOW_KEY);
+          notes.unshift({
+            id: `now-${Date.now()}`,
+            img,
+            comment,
+            location,
+            time: time.value,
+            mine: true,
+          });
+          writeStore(NOW_KEY, notes);
+          form.reset();
+          preview.classList.add('hidden');
+          time.value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+          renderNow();
+          showToast('已发布到 Now');
+        } catch (err) {
+          showToast('这张照片没有保存成功');
+        }
+      });
+    }
+
+    function renderProducts() {
+      const list = document.getElementById('productList');
+      if (!list) return;
+      const products = readStore(PRODUCT_KEY);
+      if (products.length === 0) {
+        list.innerHTML = '<div class="sm:col-span-2 bg-white border border-dashed border-hairline rounded-2xl p-10 text-sm text-slateInk">还没有产品。在左边写下第一款。</div>';
+        return;
+      }
+      list.innerHTML = products.map((product) => {
+        const link = /^https?:\/\//i.test(product.link || '')
+          ? `<a href="${escapeHtml(product.link)}" target="_blank" rel="noopener" class="inline-flex mt-4 text-xs font-medium text-ink hover:text-trailOrange">打开链接</a>`
+          : '';
+        return `
+          <article class="bg-white border border-hairline rounded-2xl p-5 sm:p-6 flex flex-col">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-serif text-xl font-bold text-ink">${escapeHtml(product.name)}</h3>
+              <button type="button" onclick="removeProduct('${product.id}')" class="text-[11px] font-mono text-slateInk hover:text-trailOrange shrink-0">移除</button>
+            </div>
+            <p class="text-sm text-ink mt-3 leading-relaxed">${escapeHtml(product.summary)}</p>
+            ${product.detail ? `<p class="text-sm text-slateInk mt-3 leading-relaxed">${escapeHtml(product.detail)}</p>` : ''}
+            ${link}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function removeProduct(id) {
+      writeStore(PRODUCT_KEY, readStore(PRODUCT_KEY).filter((item) => item.id !== id));
+      renderProducts();
+      showToast('产品已移除');
+    }
+
+    function bindProductForm() {
+      const form = document.getElementById('productForm');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('productName').value.trim();
+        const summary = document.getElementById('productSummary').value.trim();
+        const detail = document.getElementById('productDetail').value.trim();
+        const link = document.getElementById('productLink').value.trim();
+        if (!name || !summary) return;
+        const products = readStore(PRODUCT_KEY);
+        products.unshift({ id: `product-${Date.now()}`, name, summary, detail, link });
+        writeStore(PRODUCT_KEY, products);
+        form.reset();
+        renderProducts();
+        showToast('产品已发布');
+      });
     }
 
     /* =========================================================================
@@ -1712,20 +1755,42 @@
         (a) => a.title.toLowerCase().includes(q) || a.category.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q)
       );
       const matchedTrails = trailsData.filter(
-        (t) => t.title.toLowerCase().includes(q) || t.location.toLowerCase().includes(q)
+        (t) => t.title.toLowerCase().includes(q) || t.location.toLowerCase().includes(q) || (t.kind || '').toLowerCase().includes(q)
+      );
+      const matchedNow = nowNotes().filter(
+        (n) => n.comment.toLowerCase().includes(q) || n.location.toLowerCase().includes(q)
+      );
+      const matchedProducts = readStore(PRODUCT_KEY).filter(
+        (p) => p.name.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || (p.detail || '').toLowerCase().includes(q)
       );
 
-      if (matchedArticles.length === 0 && matchedTrails.length === 0) {
-        container.innerHTML = `<div class="p-6 text-center text-xs text-slateInk">未找到与 “${query}” 相关的内容</div>`;
+      if (!query) {
+        container.innerHTML = '<div class="p-6 text-center text-xs text-slateInk">输入关键词，搜索此时此刻、比赛、随笔或产品</div>';
+        return;
+      }
+
+      if (matchedArticles.length === 0 && matchedTrails.length === 0 && matchedNow.length === 0 && matchedProducts.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-slateInk">未找到与 “${escapeHtml(query)}” 相关的内容</div>`;
         return;
       }
 
       let html = '';
+      matchedNow.forEach((n) => {
+        html += `
+          <button onclick="closeSearchModal(); location.href='#overview';" class="w-full text-left px-3 py-2.5 hover:bg-paper rounded-lg flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="text-[10px] font-mono text-trailOrange mr-2">Now</span>
+              <span class="text-sm font-medium text-ink">${escapeHtml(n.comment)}</span>
+            </div>
+            <span class="font-mono text-xs text-slateInk shrink-0">${escapeHtml(n.location)}</span>
+          </button>
+        `;
+      });
       matchedTrails.forEach((t) => {
         html += `
           <button onclick="closeSearchModal(); selectTrail('${t.id}'); location.href='#trails';" class="w-full text-left px-3 py-2.5 hover:bg-paper rounded-lg flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-mono text-trailOrange mr-2">越野志</span>
+              <span class="text-[10px] font-mono text-trailOrange mr-2">山野大观</span>
               <span class="text-sm font-medium text-ink">${t.title}</span>
             </div>
             <span class="font-mono text-xs text-slateInk">${t.distance}</span>
@@ -1736,10 +1801,18 @@
         html += `
           <button onclick="closeSearchModal(); openArticleModal(${a.id});" class="w-full text-left px-3 py-2.5 hover:bg-paper rounded-lg flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-mono text-slateInk mr-2">文章</span>
+              <span class="text-[10px] font-mono text-slateInk mr-2">随笔写作</span>
               <span class="text-sm font-medium text-ink">${a.title}</span>
             </div>
             <span class="font-mono text-xs text-slateInk">${a.date}</span>
+          </button>
+        `;
+      });
+      matchedProducts.forEach((p) => {
+        html += `
+          <button onclick="closeSearchModal(); location.href='#journal';" class="w-full text-left px-3 py-2.5 hover:bg-paper rounded-lg">
+            <span class="text-[10px] font-mono text-slateInk mr-2">AI产品的世界</span>
+            <span class="text-sm font-medium text-ink">${escapeHtml(p.name)}</span>
           </button>
         `;
       });
@@ -1748,7 +1821,8 @@
 
     // 快捷键支持：`/` 打开搜索，`ESC` 关闭所有弹窗
     document.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+      const typing = document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
+      if (e.key === '/' && !typing) {
         e.preventDefault();
         openSearchModal();
       }
@@ -1775,6 +1849,10 @@
        9. 初始化渲染
        ========================================================================= */
     window.addEventListener('DOMContentLoaded', () => {
+      bindNowForm();
+      renderNow();
+      bindProductForm();
+      renderProducts();
       selectTrail('moganshan');
       renderArticleFilters();
       renderArticleList();
