@@ -154,7 +154,7 @@
     <section id="overview" class="pt-8 sm:pt-12 pb-14 border-b border-hairline">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">NOW</p>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">01 / NOW</p>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">此时此刻</h2>
         </div>
         <button type="button" id="nowEditToggle" class="self-start sm:self-auto px-3 py-1.5 rounded-full border border-hairline bg-white text-xs text-slateInk hover:text-ink hover:border-ink/30">编辑</button>
@@ -167,7 +167,7 @@
     <section id="trails" class="py-14 border-b border-hairline">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">01 / SUMMITS &amp; RACES</p>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">02 / SUMMITS &amp; RACES</p>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">山野大观</h2>
         </div>
         <p class="text-xs sm:text-sm text-slateInk max-w-md">
@@ -277,27 +277,6 @@
       </div>
     </section>
 
-    <!-- ==================== 3. 文章（Editorial Articles） ==================== -->
-    <section id="articles" class="py-14 border-b border-hairline">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">04 / ESSAYS</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">文学记录</h2>
-          <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">短文配一张图。点开可以读全文。</p>
-        </div>
-
-        <!-- 标签筛选器 -->
-        <div id="articleFilters" class="flex flex-wrap items-center gap-2">
-          <!-- 由 JS 渲染 -->
-        </div>
-      </div>
-
-      <!-- 极简杂志文章列表 -->
-      <div id="articleList" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- 由 JS 动态渲染 -->
-      </div>
-    </section>
-
     <!-- ==================== 5. 光影集（Photography Masonry） ==================== -->
     <section id="gallery" class="py-14 border-b border-hairline">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
@@ -316,6 +295,27 @@
       <!-- 杂志瀑布流相册 -->
       <div id="galleryGrid" class="masonry-grid">
         <!-- 由 JS 渲染 -->
+      </div>
+    </section>
+
+    <!-- ==================== 3. 文章（Editorial Articles） ==================== -->
+    <section id="articles" class="py-14 border-b border-hairline">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">04 / ESSAYS</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">文学记录</h2>
+          <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">短文配一张图。点开可以读全文。</p>
+        </div>
+
+        <!-- 标签筛选器 -->
+        <div id="articleFilters" class="flex flex-wrap items-center gap-2">
+          <!-- 由 JS 渲染 -->
+        </div>
+      </div>
+
+      <!-- 极简杂志文章列表 -->
+      <div id="articleList" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- 由 JS 动态渲染 -->
       </div>
     </section>
 
@@ -1280,6 +1280,7 @@
 
     const NOW_SLOT_KEY = 'yxs-now-slots';
     const NOW_EDIT_FLAG = 'yxs-now-editor';
+    // 改这一行的文字，就是改「此时此刻」的编辑口令。
     const NOW_EDIT_CODE = '此刻口令';
     let nowSlots = null;
 
