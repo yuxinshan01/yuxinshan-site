@@ -106,7 +106,7 @@
       <div class="flex items-center justify-between gap-4 py-3 sm:py-4">
         <!-- 左侧：站点标识 -->
         <a href="#overview" class="flex items-baseline gap-2 sm:gap-2.5 shrink-0 group">
-          <span class="font-serif text-4xl sm:text-5xl font-bold tracking-tight leading-none text-ink whitespace-nowrap group-hover:text-trailOrange transition-colors">
+          <span class="font-serif text-3xl sm:text-4xl font-bold tracking-tight leading-none text-ink whitespace-nowrap group-hover:text-trailOrange transition-colors">
             于新山看世界
           </span>
           <span class="text-xs sm:text-sm text-slateInk whitespace-nowrap">（创建测试中）</span>
@@ -141,10 +141,9 @@
       <nav class="flex items-center gap-5 lg:gap-8 overflow-x-auto no-scrollbar py-2.5 border-t border-hairline/70 text-xs lg:text-sm font-medium text-slateInk">
         <a href="#overview" class="whitespace-nowrap hover:text-trailOrange">Now</a>
         <a href="#trails" class="whitespace-nowrap hover:text-trailOrange">山野大观</a>
-        <a href="#fitness" class="whitespace-nowrap hover:text-trailOrange">体能训练</a>
-        <a href="#gallery" class="whitespace-nowrap hover:text-trailOrange">片刻光影</a>
-        <a href="#articles" class="whitespace-nowrap hover:text-trailOrange">随笔写作</a>
-        <a href="#journal" class="whitespace-nowrap hover:text-trailOrange">AI产品的世界</a>
+        <a href="#gallery" class="whitespace-nowrap hover:text-trailOrange">拍摄记录</a>
+        <a href="#articles" class="whitespace-nowrap hover:text-trailOrange">文学记录</a>
+        <a href="#journal" class="whitespace-nowrap hover:text-trailOrange">科技产品世界</a>
       </nav>
     </div>
   </header>
@@ -283,7 +282,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">04 / ESSAYS</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">随笔写作</h2>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">文学记录</h2>
           <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">短文配一张图。点开可以读全文。</p>
         </div>
 
@@ -299,149 +298,12 @@
       </div>
     </section>
 
-    <!-- ==================== 4. 健身看板（Fitness Dashboard） ==================== -->
-    <section id="fitness" class="py-14 border-b border-hairline">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">02 / TRAINING LOG</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">体能训练</h2>
-          <p class="text-xs sm:text-sm text-slateInk mt-2">记下当天练了什么。</p>
-        </div>
-
-        <!-- 模拟记录今日训练按钮 -->
-        <button
-          id="openLogModalBtn"
-          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-trailOrange text-white text-xs sm:text-sm font-medium hover:bg-orange-700 transition-colors shadow-sm"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M12 5v14M5 12h14"></path>
-          </svg>
-          <span>记录今日训练</span>
-        </button>
-      </div>
-
-      <!-- 打卡热力图卡片 -->
-      <div class="bg-white border border-hairline rounded-2xl p-5 sm:p-7 mb-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div>
-            <h3 class="font-serif text-lg font-bold text-ink">近 20 周运动打卡热力图</h3>
-            <p class="text-xs text-slateInk mt-0.5">每一格是一天的运动记录，点开可看项目和时长</p>
-          </div>
-          <!-- 强度色阶图例 -->
-          <div class="flex items-center gap-1.5 text-[11px] font-mono text-slateInk">
-            <span>休息</span>
-            <span class="w-3 h-3 rounded-sm bg-zinc-100 border border-zinc-200"></span>
-            <span class="w-3 h-3 rounded-sm bg-orange-200"></span>
-            <span class="w-3 h-3 rounded-sm bg-orange-400"></span>
-            <span class="w-3 h-3 rounded-sm bg-trailOrange"></span>
-            <span>高强度</span>
-          </div>
-        </div>
-
-        <!-- 热力图网格（横向可滚动以适配小屏） -->
-        <div class="overflow-x-auto pb-2">
-          <div id="heatmapGrid" class="inline-grid grid-flow-col grid-rows-7 gap-1.5 min-w-max">
-            <!-- 由 JS 生成 140 天数据 -->
-          </div>
-        </div>
-
-        <!-- 悬停提示栏（稳定不抖动，兼顾移动端点击） -->
-        <div class="mt-4 pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-          <span id="heatmapReadout" class="text-ink">2026-12-16（今日）：尚未记录，点击右上角按钮记下今天的训练</span>
-          <span class="text-slateInk">近 140 天出勤率：<strong id="attendanceRate" class="text-trailOrange">76%</strong></span>
-        </div>
-      </div>
-
-      <!-- 下半部分：月度趋势图 + 目标进度条 -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- 月度训练趋势图 (7列) -->
-        <div class="lg:col-span-7 bg-white border border-hairline rounded-2xl p-5 sm:p-7">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <div>
-              <h3 class="font-serif text-lg font-bold text-ink">月度训练趋势</h3>
-              <p id="trendSubtitle" class="text-xs text-slateInk mt-0.5">2026 下半年月度跑量统计 (km)</p>
-            </div>
-            <!-- 切换按钮 -->
-            <div class="inline-flex p-1 rounded-lg bg-paper border border-hairline text-xs">
-              <button
-                id="btnTrendRun"
-                onclick="switchTrendChart('run')"
-                class="px-3 py-1 rounded-md bg-white text-ink font-medium shadow-sm transition-all"
-              >
-                月度跑量 (km)
-              </button>
-              <button
-                id="btnTrendStrength"
-                onclick="switchTrendChart('strength')"
-                class="px-3 py-1 rounded-md text-slateInk hover:text-ink transition-all"
-              >
-                力量与恢复 (h)
-              </button>
-            </div>
-          </div>
-
-          <!-- SVG 交互柱状/折线图 -->
-          <div id="trendChartContainer" class="w-full h-56">
-            <!-- 由 JS 渲染 -->
-          </div>
-        </div>
-
-        <!-- 目标进度条 (5列) -->
-        <div class="lg:col-span-5 bg-white border border-hairline rounded-2xl p-5 sm:p-7 flex flex-col justify-between">
-          <div>
-            <h3 class="font-serif text-lg font-bold text-ink mb-1">当前周期目标</h3>
-            <p class="text-xs text-slateInk mb-6">2027 港百 56K &amp; 冬季有氧基础储备</p>
-
-            <!-- 进度条 1 -->
-            <div class="mb-6">
-              <div class="flex items-center justify-between text-xs mb-2">
-                <span class="font-medium text-ink">马拉松 / 越野备赛周期进度</span>
-                <span class="font-mono font-semibold text-trailOrange tabular-nums">第 10 / 12 周 (83%)</span>
-              </div>
-              <div class="w-full h-2.5 bg-paper border border-hairline rounded-full overflow-hidden">
-                <div class="h-full bg-trailOrange rounded-full transition-all duration-500" style="width: 83%"></div>
-              </div>
-              <p class="text-[11px] text-slateInk mt-1.5">当前处于赛前减量前最后一个峰值周，重点保持核心稳定。</p>
-            </div>
-
-            <!-- 进度条 2 -->
-            <div class="mb-6">
-              <div class="flex items-center justify-between text-xs mb-2">
-                <span class="font-medium text-ink">本周训练完成度</span>
-                <span id="weeklyProgressText" class="font-mono font-semibold text-ink tabular-nums">42 / 55 km (76%)</span>
-              </div>
-              <div class="w-full h-2.5 bg-paper border border-hairline rounded-full overflow-hidden">
-                <div id="weeklyProgressBar" class="h-full bg-ink rounded-full transition-all duration-500" style="width: 76%"></div>
-              </div>
-              <p id="weeklyProgressHint" class="text-[11px] text-slateInk mt-1.5">还差一次周末长距离拉练即可达成周目标。</p>
-            </div>
-          </div>
-
-          <!-- 近期体能指标小卡片 -->
-          <div class="grid grid-cols-3 gap-2.5 pt-4 border-t border-hairline text-center">
-            <div class="p-2.5 rounded-xl bg-paper">
-              <span class="block text-[10px] text-slateInk">静息心率</span>
-              <span class="font-mono text-sm font-semibold text-ink tabular-nums">46 bpm</span>
-            </div>
-            <div class="p-2.5 rounded-xl bg-paper">
-              <span class="block text-[10px] text-slateInk">最大摄氧量</span>
-              <span class="font-mono text-sm font-semibold text-trailOrange tabular-nums">58</span>
-            </div>
-            <div class="p-2.5 rounded-xl bg-paper">
-              <span class="block text-[10px] text-slateInk">本周力量</span>
-              <span id="weeklyStrengthStat" class="font-mono text-sm font-semibold text-ink tabular-nums">2.5 h</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ==================== 5. 光影集（Photography Masonry） ==================== -->
     <section id="gallery" class="py-14 border-b border-hairline">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">03 / PHOTO WORKS</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">片刻光影</h2>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">拍摄记录</h2>
           <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">发表摄影作品。点开可看拍摄信息和大图。</p>
         </div>
 
@@ -461,7 +323,7 @@
     <section id="journal" class="pt-14">
       <div class="mb-8">
         <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">05 / PRODUCTS</p>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">AI产品的世界</h2>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">科技产品世界</h2>
         <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">发布公司正在做的产品。</p>
       </div>
 
@@ -543,57 +405,6 @@
     </div>
   </div>
 
-  <!-- ==================== 模拟记录今日训练弹窗 ==================== -->
-  <div id="logWorkoutModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-    <div class="absolute inset-0 bg-ink/40 backdrop-blur-sm" onclick="closeLogModal()"></div>
-    <div class="relative w-full max-w-md bg-white border border-hairline rounded-2xl p-6 shadow-xl animate-fade-up">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-serif text-lg font-bold text-ink">记录今日训练 (2026-12-16)</h3>
-        <button onclick="closeLogModal()" class="text-slateInk hover:text-ink">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M18 6L6 18M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-      <p class="text-xs text-slateInk mb-5">选择今天的训练，热力图和本周进度会一起更新。</p>
-
-      <div class="space-y-2.5">
-        <button
-          onclick="submitWorkout('轻松有氧跑', 8, 120, 2)"
-          class="w-full flex items-center justify-between p-3.5 rounded-xl border border-hairline hover:border-trailOrange hover:bg-trailOrangeLight/50 transition-all text-left"
-        >
-          <div>
-            <span class="block text-sm font-medium text-ink">轻松有氧跑 · Easy Run</span>
-            <span class="text-xs text-slateInk">8.0 km · 爬升 120m · 45 分钟</span>
-          </div>
-          <span class="w-3 h-3 rounded-sm bg-orange-300"></span>
-        </button>
-
-        <button
-          onclick="submitWorkout('核心力量与拉伸', 0, 0, 1)"
-          class="w-full flex items-center justify-between p-3.5 rounded-xl border border-hairline hover:border-trailOrange hover:bg-trailOrangeLight/50 transition-all text-left"
-        >
-          <div>
-            <span class="block text-sm font-medium text-ink">核心力量与恢复 · Strength</span>
-            <span class="text-xs text-slateInk">下肢稳定性 + 核心 · 50 分钟</span>
-          </div>
-          <span class="w-3 h-3 rounded-sm bg-orange-200"></span>
-        </button>
-
-        <button
-          onclick="submitWorkout('山野长距离拉练', 16, 680, 3)"
-          class="w-full flex items-center justify-between p-3.5 rounded-xl border border-hairline hover:border-trailOrange hover:bg-trailOrangeLight/50 transition-all text-left"
-        >
-          <div>
-            <span class="block text-sm font-medium text-ink">山野长距离拉练 · Trail LSD</span>
-            <span class="text-xs text-slateInk">16.0 km · 爬升 680m · 115 分钟</span>
-          </div>
-          <span class="w-3 h-3 rounded-sm bg-trailOrange"></span>
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== 全屏照片灯箱 (Lightbox) ==================== -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-ink/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8">
     <div class="flex items-center justify-between text-white/80">
@@ -641,7 +452,7 @@
         <input
           id="searchInput"
           type="text"
-          placeholder="搜索此时此刻、比赛、随笔或产品..."
+          placeholder="搜索此时此刻、比赛、文学或产品..."
           class="flex-1 text-sm bg-transparent focus:outline-none text-ink"
         />
         <button onclick="closeSearchModal()" class="text-xs font-mono text-slateInk px-1.5 py-0.5 border border-hairline rounded">ESC</button>
@@ -1211,6 +1022,7 @@
 
     function renderHeatmap() {
       const grid = document.getElementById('heatmapGrid');
+      if (!grid) return;
       const levelColors = [
         'bg-zinc-100 border-zinc-200/80',
         'bg-orange-200 border-orange-300/60',
@@ -1261,10 +1073,11 @@
     }
 
     function renderTrendChart() {
-      const data = monthlyTrendData[currentTrendMode];
-      document.getElementById('trendSubtitle').textContent = data.subtitle;
-
       const container = document.getElementById('trendChartContainer');
+      if (!container) return;
+      const data = monthlyTrendData[currentTrendMode];
+      const subtitle = document.getElementById('trendSubtitle');
+      if (subtitle) subtitle.textContent = data.subtitle;
       const width = 520;
       const height = 210;
       const padX = 28;
@@ -1323,12 +1136,16 @@
     }
 
     // 模拟记录今日训练弹窗控制
-    document.getElementById('openLogModalBtn').addEventListener('click', () => {
-      document.getElementById('logWorkoutModal').classList.remove('hidden');
-    });
+    const openLogBtn = document.getElementById('openLogModalBtn');
+    if (openLogBtn) {
+      openLogBtn.addEventListener('click', () => {
+        document.getElementById('logWorkoutModal').classList.remove('hidden');
+      });
+    }
 
     function closeLogModal() {
-      document.getElementById('logWorkoutModal').classList.add('hidden');
+      const modal = document.getElementById('logWorkoutModal');
+      if (modal) modal.classList.add('hidden');
     }
 
     function submitWorkout(name, km, ele, level) {
@@ -1849,7 +1666,7 @@
       );
 
       if (!query) {
-        container.innerHTML = '<div class="p-6 text-center text-xs text-slateInk">输入关键词，搜索此时此刻、比赛、随笔或产品</div>';
+        container.innerHTML = '<div class="p-6 text-center text-xs text-slateInk">输入关键词，搜索此时此刻、比赛、文学或产品</div>';
         return;
       }
 
@@ -1885,7 +1702,7 @@
         html += `
           <button onclick="closeSearchModal(); openArticleModal(${a.id});" class="w-full text-left px-3 py-2.5 hover:bg-paper rounded-lg flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-mono text-slateInk mr-2">随笔写作</span>
+              <span class="text-[10px] font-mono text-slateInk mr-2">文学记录</span>
               <span class="text-sm font-medium text-ink">${a.title}</span>
             </div>
             <span class="font-mono text-xs text-slateInk">${a.date}</span>
@@ -1895,7 +1712,7 @@
       matchedProducts.forEach((p) => {
         html += `
           <button onclick="closeSearchModal(); location.href='#journal';" class="w-full text-left px-3 py-2.5 hover:bg-paper rounded-lg">
-            <span class="text-[10px] font-mono text-slateInk mr-2">AI产品的世界</span>
+            <span class="text-[10px] font-mono text-slateInk mr-2">科技产品世界</span>
             <span class="text-sm font-medium text-ink">${escapeHtml(p.name)}</span>
           </button>
         `;
@@ -1942,8 +1759,6 @@
       selectTrail('moganshan');
       renderArticleFilters();
       renderArticleList();
-      initHeatmapData();
-      renderTrendChart();
       renderGalleryFilters();
       renderGalleryGrid();
     });
