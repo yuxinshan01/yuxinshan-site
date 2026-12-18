@@ -106,7 +106,7 @@
       <div class="pt-3 sm:pt-4">
         <div class="flex items-center justify-between gap-4">
           <!-- 左侧：站点标识 -->
-          <a href="#articles" class="flex items-baseline gap-2 sm:gap-2.5 shrink-0 group">
+          <a href="#literature" class="flex items-baseline gap-2 sm:gap-2.5 shrink-0 group">
             <span class="font-serif text-3xl sm:text-4xl font-bold tracking-tight leading-none text-ink whitespace-nowrap group-hover:text-trailOrange transition-colors">
               于新山的寰宇视野
             </span>
@@ -144,7 +144,8 @@
 
       <!-- 移动端横向滚动导航 -->
       <nav class="flex items-center gap-5 lg:gap-8 overflow-x-auto no-scrollbar py-2.5 border-t border-hairline/70 text-xs lg:text-sm font-medium text-slateInk">
-        <a href="#articles" class="whitespace-nowrap hover:text-trailOrange">文学哲学</a>
+        <a href="#literature" class="whitespace-nowrap hover:text-trailOrange">文学世界</a>
+        <a href="#philosophy" class="whitespace-nowrap hover:text-trailOrange">哲学研究</a>
         <a href="#gallery" class="whitespace-nowrap hover:text-trailOrange">光影快门</a>
         <a href="#trails" class="whitespace-nowrap hover:text-trailOrange">山野大观</a>
         <a href="#journal" class="whitespace-nowrap hover:text-trailOrange">科技世界</a>
@@ -154,32 +155,45 @@
 
   <figure class="w-full overflow-hidden bg-paper">
     <img
-      src="images/cover.jpg"
+      src="images/cover.jpg?v=3"
       alt="海边浅滩，孩子与衔着球的狗"
-      class="w-full aspect-video max-h-[34rem] object-cover object-bottom"
+      class="w-full h-auto"
     >
   </figure>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
 
-    <!-- ==================== 3. 文章（Editorial Articles） ==================== -->
-    <section id="articles" class="py-14 border-b border-hairline">
+    <!-- ==================== 文学世界 ==================== -->
+    <section id="literature" class="py-14 border-b border-hairline">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">01 / ESSAYS</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">文学哲学</h2>
-          <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">点开一个板块，进入阅读笔记。</p>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">01 / LITERATURE</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">文学世界</h2>
+          <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">点开一个子栏目，进入阅读笔记。</p>
         </div>
       </div>
 
       <div id="literatureStage"></div>
     </section>
 
+    <!-- ==================== 哲学研究 ==================== -->
+    <section id="philosophy" class="py-14 border-b border-hairline">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">02 / PHILOSOPHY</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">哲学研究</h2>
+          <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">点开一个子栏目，进入阅读笔记。</p>
+        </div>
+      </div>
+
+      <div id="philosophyStage"></div>
+    </section>
+
     <!-- ==================== 5. 光影集（Photography Masonry） ==================== -->
     <section id="gallery" class="py-14 border-b border-hairline">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">02 / PHOTO WORKS</p>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">03 / PHOTO WORKS</p>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">光影快门</h2>
           <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">发表摄影作品。点开可看拍摄信息和大图。</p>
         </div>
@@ -200,7 +214,7 @@
     <section id="trails" class="py-14 border-b border-hairline">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">03 / SUMMITS &amp; RACES</p>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">04 / SUMMITS &amp; RACES</p>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">山野大观</h2>
         </div>
         <p class="text-xs sm:text-sm text-slateInk max-w-md">
@@ -313,7 +327,7 @@
     <!-- ==================== 6. 私密日记（Private Journal） ==================== -->
     <section id="journal" class="pt-14">
       <div class="mb-8">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">04 / PRODUCTS</p>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">05 / PRODUCTS</p>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">科技世界</h2>
         <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">发布公司正在做的产品。</p>
       </div>
@@ -430,7 +444,7 @@
         <input
           id="searchInput"
           type="text"
-          placeholder="搜索文学哲学、山野或产品..."
+          placeholder="搜索文学、哲学、山野或产品..."
           class="flex-1 text-sm bg-transparent focus:outline-none text-ink"
         />
         <button onclick="closeSearchModal()" class="text-xs font-mono text-slateInk px-1.5 py-0.5 border border-hairline rounded">ESC</button>
@@ -861,40 +875,61 @@
     /* =========================================================================
        4. 文章列表与沉浸式阅读抽屉
        ========================================================================= */
-    const literatureBoards = [
+    const readingSections = [
       {
-        id: 'classical',
-        title: '中国古典文学研究',
-        children: [
+        key: 'literature',
+        stageId: 'literatureStage',
+        label: '文学世界',
+        path: [],
+        boards: [
+          { id: 'figures', title: '寰宇人物', notes: [] },
+          { id: 'customs', title: '环球风情', notes: [] },
+        ],
+      },
+      {
+        key: 'philosophy',
+        stageId: 'philosophyStage',
+        label: '哲学研究',
+        path: [],
+        boards: [
           { id: 'daodejing', title: '《道德经》研究', notes: [] },
           { id: 'zhuangzi', title: '《庄子》研究', notes: [] },
         ],
       },
-      { id: 'figures', title: '寰宇人物', notes: [] },
-      { id: 'customs', title: '世间风情', notes: [] },
     ];
-    let literaturePath = [];
 
-    function findLiteratureNode(id, nodes = literatureBoards) {
+    function findReadingNode(section, id, nodes = section.boards) {
       for (const node of nodes) {
         if (node.id === id) return node;
         if (node.children) {
-          const found = findLiteratureNode(id, node.children);
+          const found = findReadingNode(section, id, node.children);
           if (found) return found;
         }
       }
       return null;
     }
 
-    function collectReadingNotes(nodes = literatureBoards, list = []) {
-      nodes.forEach((node) => {
-        (node.notes || []).forEach((note) => list.push({ ...note, boardId: node.id, boardTitle: node.title }));
-        if (node.children) collectReadingNotes(node.children, list);
+    function collectReadingNotes() {
+      const list = [];
+      readingSections.forEach((section) => {
+        const walk = (nodes) => {
+          nodes.forEach((node) => {
+            (node.notes || []).forEach((note) => list.push({
+              ...note,
+              boardId: node.id,
+              boardTitle: node.title,
+              sectionKey: section.key,
+              sectionLabel: section.label,
+            }));
+            if (node.children) walk(node.children);
+          });
+        };
+        walk(section.boards);
       });
       return list;
     }
 
-    function literatureBoardCard(node) {
+    function readingBoardCard(node) {
       const detail = node.children
         ? node.children.map((child) => child.title).join(' · ')
         : `${(node.notes || []).length} 篇阅读笔记`;
@@ -907,12 +942,12 @@
       `;
     }
 
-    function renderLiterature() {
-      const stage = document.getElementById('literatureStage');
+    function renderReadingSection(section) {
+      const stage = document.getElementById(section.stageId);
       if (!stage) return;
-      const current = literaturePath.length ? findLiteratureNode(literaturePath[literaturePath.length - 1]) : null;
-      const crumbs = literaturePath.map((id) => findLiteratureNode(id)).filter(Boolean);
-      const back = literaturePath.length
+      const current = section.path.length ? findReadingNode(section, section.path[section.path.length - 1]) : null;
+      const crumbs = section.path.map((id) => findReadingNode(section, id)).filter(Boolean);
+      const back = section.path.length
         ? `<button type="button" data-lit-back class="mb-5 text-xs font-medium text-slateInk hover:text-trailOrange">返回</button>`
         : '';
       const crumb = crumbs.length
@@ -920,9 +955,9 @@
         : '';
       let body = '';
       if (!current) {
-        body = `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">${literatureBoards.map(literatureBoardCard).join('')}</div>`;
+        body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${section.boards.map(readingBoardCard).join('')}</div>`;
       } else if (current.children) {
-        body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${current.children.map(literatureBoardCard).join('')}</div>`;
+        body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${current.children.map(readingBoardCard).join('')}</div>`;
       } else if (!current.notes || current.notes.length === 0) {
         body = '<div class="bg-white border border-dashed border-hairline rounded-2xl p-10 text-sm text-slateInk">这一板块还没有阅读笔记。</div>';
       } else {
@@ -937,27 +972,34 @@
       stage.innerHTML = `${back}${crumb}${body}`;
     }
 
-    function bindLiterature() {
-      const stage = document.getElementById('literatureStage');
+    function bindReadingSection(section) {
+      const stage = document.getElementById(section.stageId);
       if (!stage || stage.dataset.bound === 'true') return;
       stage.dataset.bound = 'true';
       stage.addEventListener('click', (event) => {
         const enter = event.target.closest('[data-lit-enter]');
         if (enter) {
-          literaturePath.push(enter.dataset.litEnter);
-          renderLiterature();
+          section.path.push(enter.dataset.litEnter);
+          renderReadingSection(section);
           return;
         }
         if (event.target.closest('[data-lit-back]')) {
-          literaturePath.pop();
-          renderLiterature();
+          section.path.pop();
+          renderReadingSection(section);
           return;
         }
         const noteButton = event.target.closest('[data-lit-note]');
         if (!noteButton) return;
-        const board = findLiteratureNode(literaturePath[literaturePath.length - 1]);
+        const board = findReadingNode(section, section.path[section.path.length - 1]);
         const note = board && (board.notes || []).find((item) => item.id === noteButton.dataset.litNote);
         if (note) openReadingNote(board, note);
+      });
+    }
+
+    function bindReadingSections() {
+      readingSections.forEach((section) => {
+        bindReadingSection(section);
+        renderReadingSection(section);
       });
     }
 
@@ -1690,7 +1732,7 @@
       );
 
       if (!query) {
-        container.innerHTML = '<div class="p-6 text-center text-xs text-slateInk">输入关键词，搜索文学哲学、山野或产品</div>';
+        container.innerHTML = '<div class="p-6 text-center text-xs text-slateInk">输入关键词，搜索文学、哲学、山野或产品</div>';
         return;
       }
 
@@ -1713,9 +1755,9 @@
       });
       matchedArticles.forEach((a) => {
         html += `
-          <button onclick="closeSearchModal(); location.href='#articles';" class="w-full text-left px-3 py-2.5 hover:bg-paper rounded-lg flex items-center justify-between">
+          <button onclick="closeSearchModal(); location.href='#${a.sectionKey}';" class="w-full text-left px-3 py-2.5 hover:bg-paper rounded-lg flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-mono text-slateInk mr-2">文学哲学</span>
+              <span class="text-[10px] font-mono text-slateInk mr-2">${escapeHtml(a.sectionLabel)}</span>
               <span class="text-sm font-medium text-ink">${escapeHtml(a.title)}</span>
             </div>
             <span class="font-mono text-xs text-slateInk">${escapeHtml(a.boardTitle)}</span>
@@ -1767,8 +1809,7 @@
       bindProductForm();
       renderProducts();
       selectTrail('moganshan');
-      bindLiterature();
-      renderLiterature();
+      bindReadingSections();
       renderGalleryFilters();
       renderGalleryGrid();
     });
