@@ -96,6 +96,15 @@
     .animate-fade-up {
       animation: fadeUp 0.35s ease-out forwards;
     }
+    @keyframes reactionPop {
+      0% { transform: scale(0.72); }
+      55% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+    .reaction-pop {
+      display: inline-block;
+      animation: reactionPop 0.35s ease-out;
+    }
   </style>
 </head>
 <body class="bg-paper text-ink selection:bg-orange-100 selection:text-trailOrange">
@@ -1062,47 +1071,157 @@
       });
     }
 
-    const ENGAGE_KEY = 'yxs-note-engage';
-    const ENGAGE_SEEN_KEY = 'yxs-note-seen';
+    const ENGAGE_URL = 'https://api.npoint.io/3ae8e0408b6acab66f97';
+    const VISITOR_KEY = 'yxs-visitor';
+    const REACTIONS = [
+      { id: 'flower', icon: '🌸', label: '送花' },
+      { id: 'clap', icon: '👏', label: '鼓掌' },
+      { id: 'like', icon: '👍', label: '点赞' },
+      { id: 'heart', icon: '❤️', label: '喜欢' },
+      { id: 'spark', icon: '✨', label: '共鸣' },
+      { id: 'critique', icon: '🧐', label: '批评' },
+    ];
+    let engageCache = { notes: {} };
+    let engageState = 'loading';
+    let engageLoad = null;
+    let engageQueue = Promise.resolve();
 
-    function readEngagement() {
+    function visitorId() {
+      let id = '';
       try {
-        const parsed = JSON.parse(localStorage.getItem(ENGAGE_KEY) || '{}');
-        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+        id = localStorage.getItem(VISITOR_KEY) || '';
       } catch (err) {
-        return {};
+        id = '';
       }
+      if (!id) {
+        id = `${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
+        try {
+          localStorage.setItem(VISITOR_KEY, id);
+        } catch (err) {}
+      }
+      return id;
+    }
+
+    function emptyReactions() {
+      const reactions = {};
+      REACTIONS.forEach((item) => {
+        reactions[item.id] = 0;
+      });
+      return reactions;
+    }
+
+    function normalizeNote(raw) {
+      const source = raw && typeof raw === 'object' ? raw : {};
+      const voters = {};
+      if (source.voters && typeof source.voters === 'object' && !Array.isArray(source.voters)) {
+        Object.keys(source.voters).forEach((key) => {
+          const vote = source.voters[key];
+          if (!vote || typeof vote !== 'object') return;
+          const kept = {};
+          REACTIONS.forEach((item) => {
+            if (vote[item.id]) kept[item.id] = 1;
+          });
+          if (Object.keys(kept).length) voters[key] = kept;
+        });
+      }
+      const reactions = emptyReactions();
+      REACTIONS.forEach((item) => {
+        reactions[item.id] = Object.values(voters).filter((vote) => vote[item.id]).length;
+      });
+      const seen = {};
+      if (source.seen && typeof source.seen === 'object' && !Array.isArray(source.seen)) {
+        Object.keys(source.seen).forEach((key) => {
+          if (source.seen[key]) seen[key] = 1;
+        });
+      }
+      const comments = Array.isArray(source.comments)
+        ? source.comments.filter((item) => item && typeof item.text === 'string' && item.text.trim()).slice(-80).map((item) => ({
+            id: String(item.id || ''),
+            name: String(item.name || '读者').slice(0, 24),
+            text: String(item.text).trim().slice(0, 500),
+            time: String(item.time || ''),
+          }))
+        : [];
+      return { views: Object.keys(seen).length, reactions, voters, seen, comments };
+    }
+
+    function normalizeStore(data) {
+      const notes = {};
+      const source = data && data.notes && typeof data.notes === 'object' ? data.notes : {};
+      Object.keys(source).forEach((id) => {
+        if (source[id] && typeof source[id] === 'object') notes[id] = normalizeNote(source[id]);
+      });
+      return { notes };
     }
 
     function noteStats(id) {
-      const item = readEngagement()[id] || {};
+      const item = engageCache.notes[id] || normalizeNote(null);
       return {
-        views: Number(item.views) || 0,
-        likes: Number(item.likes) || 0,
-        liked: Boolean(item.liked),
-        comments: Array.isArray(item.comments) ? item.comments : [],
+        views: item.views,
+        likes: item.reactions.like || 0,
+        reactions: item.reactions,
+        mine: item.voters[visitorId()] || {},
+        comments: item.comments,
       };
     }
 
-    function saveNoteStats(id, item) {
-      const all = readEngagement();
-      all[id] = item;
-      localStorage.setItem(ENGAGE_KEY, JSON.stringify(all));
+    function ensureEngage() {
+      if (!engageLoad) {
+        engageLoad = readEngageStore()
+          .then(() => {
+            engageState = 'ready';
+          })
+          .catch((err) => {
+            engageLoad = null;
+            engageState = 'error';
+            throw err;
+          });
+      }
+      return engageLoad;
     }
 
-    function recordNoteView(id) {
-      let seen = [];
-      try {
-        seen = JSON.parse(localStorage.getItem(ENGAGE_SEEN_KEY) || '[]');
-      } catch (err) {
-        seen = [];
-      }
-      if (seen.includes(id)) return;
-      seen.push(id);
-      localStorage.setItem(ENGAGE_SEEN_KEY, JSON.stringify(seen));
-      const item = noteStats(id);
-      item.views += 1;
-      saveNoteStats(id, item);
+    async function readEngageStore() {
+      const res = await fetch(ENGAGE_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error('read');
+      engageCache = normalizeStore(await res.json());
+      return engageCache;
+    }
+
+    async function writeEngageStore(store) {
+      const res = await fetch(ENGAGE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(store),
+      });
+      if (!res.ok) throw new Error('write');
+      engageCache = normalizeStore(await res.json());
+      return engageCache;
+    }
+
+    function changeNote(noteId, change) {
+      const run = engageQueue.then(async () => {
+        const current = await readEngageStore();
+        const note = normalizeNote(current.notes[noteId]);
+        change(note);
+        note.views = Object.keys(note.seen).length;
+        REACTIONS.forEach((item) => {
+          note.reactions[item.id] = Object.values(note.voters).filter((vote) => vote[item.id]).length;
+        });
+        current.notes[noteId] = note;
+        return writeEngageStore(current);
+      });
+      engageQueue = run.catch(() => {});
+      return run;
+    }
+
+    async function recordNoteView(id) {
+      await ensureEngage();
+      const visitor = visitorId();
+      const existing = engageCache.notes[id];
+      if (existing && existing.seen && existing.seen[visitor]) return;
+      await changeNote(id, (note) => {
+        note.seen[visitor] = 1;
+      });
     }
 
     function formatCommentTime(date) {
@@ -1110,10 +1229,28 @@
       return `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
     }
 
-    function renderNoteEngagement(noteId) {
+    function renderNoteEngagement(noteId, options) {
       const box = document.getElementById('noteEngage');
       if (!box) return;
+      const keep = options && options.keepDraft;
+      const popId = options && options.popId;
+      const nameInput = box.querySelector('[name="name"]');
+      const textInput = box.querySelector('[name="text"]');
+      const draft = keep ? {
+        name: nameInput ? nameInput.value : '',
+        text: textInput ? textInput.value : '',
+      } : null;
       const stats = noteStats(noteId);
+      const reactionButtons = REACTIONS.map((item) => {
+        const on = Boolean(stats.mine[item.id]);
+        return `
+          <button type="button" data-reaction="${item.id}" aria-pressed="${on ? 'true' : 'false'}" class="flex flex-col items-center gap-1 rounded-2xl border px-1.5 py-3 transition-all ${on ? 'border-trailOrange bg-orange-50 -translate-y-0.5' : 'border-hairline bg-white hover:border-trailOrange hover:-translate-y-0.5'}">
+            <span class="text-3xl leading-none ${item.id === popId ? 'reaction-pop' : ''}">${item.icon}</span>
+            <span class="text-xs text-ink">${item.label}</span>
+            <span class="font-mono text-[11px] text-slateInk">${stats.reactions[item.id] || 0}</span>
+          </button>
+        `;
+      }).join('');
       const comments = stats.comments.map((comment) => `
         <article class="py-3 border-b border-hairline last:border-b-0">
           <div class="flex items-baseline justify-between gap-3">
@@ -1123,11 +1260,15 @@
           <p class="text-sm text-ink/90 leading-relaxed mt-1">${escapeHtml(comment.text || '')}</p>
         </article>
       `).join('');
+      const status = engageState === 'loading'
+        ? '<p class="mt-3 text-xs text-slateInk">正在读取大家的反应和评论。</p>'
+        : engageState === 'error'
+          ? '<p class="mt-3 text-xs text-slateInk">评论暂时没有连上，请稍后再试。</p>'
+          : '';
       box.innerHTML = `
-        <div class="flex items-center gap-3">
-          <span class="font-mono text-xs text-slateInk">阅读 ${stats.views}</span>
-          <button type="button" id="noteLikeBtn" class="px-3 py-1.5 rounded-full border text-sm font-medium transition-colors ${stats.liked ? 'border-trailOrange text-trailOrange bg-orange-50' : 'border-hairline text-ink hover:border-trailOrange'}">赞 ${stats.likes}</button>
-        </div>
+        <p class="font-mono text-xs text-slateInk">阅读 ${stats.views}</p>
+        <div id="noteReactions" class="mt-4 grid grid-cols-3 sm:grid-cols-6 gap-2">${reactionButtons}</div>
+        ${status}
         <h3 class="font-serif text-xl font-bold text-ink mt-8 mb-3">评论</h3>
         <form id="noteCommentForm" class="space-y-3">
           <input name="name" type="text" maxlength="24" placeholder="名字，可以不填" class="w-full px-3 py-2 rounded-xl bg-white border border-hairline text-sm text-ink focus:outline-none focus:border-trailOrange">
@@ -1137,35 +1278,64 @@
         <div class="mt-5">
           ${comments || '<p class="text-sm text-slateInk">还没有评论。</p>'}
         </div>
-        <p class="mt-4 text-[11px] leading-relaxed text-slateInk">赞、评论和阅读次数保存在这台浏览器里。别人在自己的电脑上点的赞，这里还看不到。</p>
+        <p class="mt-4 text-[11px] leading-relaxed text-slateInk">送花、鼓掌、点赞、批评和评论都会留在这篇短文上，别人打开也能看到。</p>
       `;
-      document.getElementById('noteLikeBtn').addEventListener('click', () => {
-        const item = noteStats(noteId);
-        if (item.liked) {
-          item.liked = false;
-          item.likes = Math.max(0, item.likes - 1);
-        } else {
-          item.liked = true;
-          item.likes += 1;
-        }
-        saveNoteStats(noteId, item);
-        renderNoteEngagement(noteId);
+      if (draft) {
+        const form = document.getElementById('noteCommentForm');
+        form.elements.name.value = draft.name;
+        form.elements.text.value = draft.text;
+      }
+      box.querySelectorAll('[data-reaction]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const reactionId = button.dataset.reaction;
+          const visitor = visitorId();
+          box.querySelectorAll('[data-reaction]').forEach((item) => {
+            item.disabled = true;
+          });
+          try {
+            await changeNote(noteId, (note) => {
+              const mine = note.voters[visitor] || {};
+              if (mine[reactionId]) delete mine[reactionId];
+              else mine[reactionId] = 1;
+              if (Object.keys(mine).length) note.voters[visitor] = mine;
+              else delete note.voters[visitor];
+            });
+            engageState = 'ready';
+            renderNoteEngagement(noteId, { keepDraft: true, popId: reactionId });
+            readingSections.forEach((section) => renderReadingSection(section));
+          } catch (err) {
+            showToast('没有保存成功，请再试一次');
+            renderNoteEngagement(noteId, { keepDraft: true });
+          }
+        });
       });
-      document.getElementById('noteCommentForm').addEventListener('submit', (event) => {
+      document.getElementById('noteCommentForm').addEventListener('submit', async (event) => {
         event.preventDefault();
-        const data = new FormData(event.currentTarget);
+        const form = event.currentTarget;
+        const data = new FormData(form);
         const text = String(data.get('text') || '').trim();
         if (!text) return;
-        const name = String(data.get('name') || '').trim() || '读者';
-        const item = noteStats(noteId);
-        item.comments.push({
-          id: Date.now().toString(36),
-          name,
-          text,
-          time: formatCommentTime(new Date()),
-        });
-        saveNoteStats(noteId, item);
-        renderNoteEngagement(noteId);
+        const name = String(data.get('name') || '').trim().slice(0, 24) || '读者';
+        const submit = form.querySelector('[type="submit"]');
+        submit.disabled = true;
+        try {
+          await changeNote(noteId, (note) => {
+            note.comments.push({
+              id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
+              name,
+              text: text.slice(0, 500),
+              time: formatCommentTime(new Date()),
+            });
+            note.comments = note.comments.slice(-80);
+          });
+          engageState = 'ready';
+          showToast('评论已发表');
+          renderNoteEngagement(noteId);
+          readingSections.forEach((section) => renderReadingSection(section));
+        } catch (err) {
+          showToast('没有保存成功，请再试一次');
+          submit.disabled = false;
+        }
       });
     }
 
@@ -1222,6 +1392,14 @@
         <section id="noteEngage" class="mt-8"></section>
       `;
       renderNoteEngagement(note.id);
+      recordNoteView(note.id).then(() => {
+        if (document.getElementById('articleModal').dataset.noteId !== note.id) return;
+        renderNoteEngagement(note.id, { keepDraft: true });
+        readingSections.forEach((section) => renderReadingSection(section));
+      }).catch(() => {
+        if (document.getElementById('articleModal').dataset.noteId !== note.id) return;
+        renderNoteEngagement(note.id, { keepDraft: true });
+      });
       document.getElementById('noteCopyLink').addEventListener('click', () => copyNoteLink(shareUrl));
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -2063,6 +2241,9 @@
       renderProducts();
       selectTrail('moganshan');
       bindReadingSections();
+      ensureEngage().then(() => {
+        readingSections.forEach((section) => renderReadingSection(section));
+      }).catch(() => {});
       syncNoteFromLocation();
       window.addEventListener('hashchange', syncNoteFromLocation);
       window.addEventListener('popstate', syncNoteFromLocation);
