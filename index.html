@@ -894,6 +894,7 @@
         key: 'philosophy',
         stageId: 'philosophyStage',
         label: '哲学研究',
+        pieceName: '学习笔记',
         path: [],
         boards: [
           { id: 'daodejing', title: '《道德经》研究', notes: [] },
@@ -990,10 +991,10 @@
       return collectReadingNotes().find((note) => note.id === noteId) || null;
     }
 
-    function readingBoardCard(node) {
+    function readingBoardCard(node, pieceName) {
       const detail = node.children
         ? node.children.map((child) => child.title).join(' · ')
-        : `${(node.notes || []).length} 篇阅读笔记`;
+        : `${(node.notes || []).length} 篇${pieceName}`;
       return `
         <button type="button" data-lit-enter="${node.id}" class="text-left bg-white border border-hairline rounded-2xl p-6 sm:p-8 hover:border-trailOrange transition-colors group">
           <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink group-hover:text-trailOrange">${node.title}</h3>
@@ -1006,6 +1007,7 @@
     function renderReadingSection(section) {
       const stage = document.getElementById(section.stageId);
       if (!stage) return;
+      const pieceName = section.pieceName || '阅读笔记';
       const current = section.path.length ? findReadingNode(section, section.path[section.path.length - 1]) : null;
       const crumbs = section.path.map((id) => findReadingNode(section, id)).filter(Boolean);
       const back = section.path.length
@@ -1016,11 +1018,11 @@
         : '';
       let body = '';
       if (!current) {
-        body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${section.boards.map(readingBoardCard).join('')}</div>`;
+        body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${section.boards.map((node) => readingBoardCard(node, pieceName)).join('')}</div>`;
       } else if (current.children) {
-        body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${current.children.map(readingBoardCard).join('')}</div>`;
+        body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${current.children.map((node) => readingBoardCard(node, pieceName)).join('')}</div>`;
       } else if (!current.notes || current.notes.length === 0) {
-        body = '<div class="bg-white border border-dashed border-hairline rounded-2xl p-10 text-sm text-slateInk">这一板块还没有阅读笔记。</div>';
+        body = `<div class="bg-white border border-dashed border-hairline rounded-2xl p-10 text-sm text-slateInk">这一板块还没有${pieceName}。</div>`;
       } else {
         body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${current.notes.map((note) => `
           <a href="${noteHash(note.id)}" data-lit-note="${note.id}" class="block text-left bg-white border border-hairline rounded-2xl p-5 sm:p-6 hover:border-trailOrange transition-colors group">
@@ -1361,11 +1363,14 @@
       modal.dataset.kind = 'note';
       modal.dataset.noteId = note.id;
       document.title = `${note.title} · 于新山的寰宇视野`;
+      const located = findNoteById(note.id);
+      const piece = (located && readingSections.find((item) => item.key === located.sectionKey)) || {};
+      const pieceName = piece.pieceName || '短文';
       document.getElementById('modalArticleTag').textContent = `${board.title}${note.date ? ` · ${note.date}` : ''}`;
       document.getElementById('modalArticleBody').innerHTML = `
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug mb-4">${escapeHtml(note.title)}</h2>
         <div class="mb-8">
-          <p class="text-xs text-slateInk mb-2">这篇短文的链接。发给朋友后，打开就是这一篇。</p>
+          <p class="text-xs text-slateInk mb-2">这篇${pieceName}的链接。发给朋友后，打开就是这一篇。</p>
           <div class="flex items-stretch gap-2">
             <input id="noteShareUrl" readonly value="${escapeHtml(shareUrl)}" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-hairline font-mono text-[11px] text-slateInk">
             <button type="button" id="noteCopyLink" class="shrink-0 px-3 py-2 rounded-xl bg-ink text-white text-sm hover:bg-trailOrange transition-colors">复制链接</button>
