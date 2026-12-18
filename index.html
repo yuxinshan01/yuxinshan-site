@@ -826,6 +826,8 @@
               {
                 id: 'shanghai-xiaozhang',
                 title: '上海小张',
+                date: '2026年12月19日',
+                city: '北京市',
                 excerpt: '上海小张，是一名出生于 1994 年的年轻男性销售经理，籍贯福建泉州。',
                 content: [
                   '上海小张，是一名出生于 1994 年的年轻男性销售经理，籍贯福建泉州。',
@@ -953,6 +955,11 @@
       return collectReadingNotes().find((note) => note.id === noteId) || null;
     }
 
+    function literatureWrittenLine(note) {
+      if (note.date && note.city) return `${note.date}写于${note.city}`;
+      return note.date || (note.city ? `写于${note.city}` : '');
+    }
+
     function readingBoardCard(node, pieceName) {
       const detail = node.children
         ? node.children.map((child) => child.title).join(' · ')
@@ -986,14 +993,17 @@
       } else if (!current.notes || current.notes.length === 0) {
         body = `<div class="bg-white border border-dashed border-hairline rounded-2xl p-10 text-sm text-slateInk">这一板块还没有${pieceName}。</div>`;
       } else {
-        body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${current.notes.map((note) => `
+        body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${current.notes.map((note) => {
+          const meta = section.key === 'literature' ? literatureWrittenLine(note) : (note.date || '');
+          return `
           <a href="${noteHash(note.id)}" data-lit-note="${note.id}" class="block text-left bg-white border border-hairline rounded-2xl p-5 sm:p-6 hover:border-trailOrange transition-colors group">
-            <p class="font-mono text-[11px] text-slateInk mb-2">${note.date || ''}</p>
+            <p class="font-mono text-[11px] text-slateInk mb-2">${escapeHtml(meta)}</p>
             <h3 class="font-serif text-lg font-bold text-ink group-hover:text-trailOrange">${escapeHtml(note.title)}</h3>
             ${note.excerpt ? `<p class="text-sm text-slateInk mt-2 leading-relaxed line-clamp-2">${escapeHtml(note.excerpt)}</p>` : ''}
             <p class="mt-3 font-mono text-[11px] text-slateInk">阅读 ${noteStats(note.id).views} · 赞 ${noteStats(note.id).likes}</p>
           </a>
-        `).join('')}</div>`;
+        `;
+        }).join('')}</div>`;
       }
       stage.innerHTML = `${back}${crumb}${body}`;
     }
@@ -1325,9 +1335,12 @@
       modal.dataset.kind = 'note';
       modal.dataset.noteId = note.id;
       document.title = `${note.title} · 于新山的寰宇视野`;
+      const located = findNoteById(note.id);
+      const written = located && located.sectionKey === 'literature' ? literatureWrittenLine(note) : '';
       document.getElementById('modalArticleTag').textContent = `${board.title}${note.date ? ` · ${note.date}` : ''}`;
       document.getElementById('modalArticleBody').innerHTML = `
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug mb-4">${escapeHtml(note.title)}</h2>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug ${written ? 'mb-2' : 'mb-4'}">${escapeHtml(note.title)}</h2>
+        ${written ? `<p class="text-sm text-slateInk mb-6">${escapeHtml(written)}</p>` : ''}
         <div class="mb-8">
           <div class="flex items-stretch gap-2">
             <input id="noteShareUrl" readonly value="${escapeHtml(shareUrl)}" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-hairline font-mono text-[11px] text-slateInk">
