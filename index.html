@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>于新山看世界 · Steven is thinking | 个人户外志与生活记录</title>
+  <title>于新山的寰宇视野 · Steven is thinking | 个人户外志与生活记录</title>
 
   <!-- 引入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -103,20 +103,21 @@
   <!-- ==================== 顶部极简吸顶导航栏 ==================== -->
   <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-hairline">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between gap-4 py-3 sm:py-4">
-        <!-- 左侧：站点标识 -->
-        <a href="#overview" class="flex items-baseline gap-2 sm:gap-2.5 shrink-0 group">
-          <span class="font-serif text-3xl sm:text-4xl font-bold tracking-tight leading-none text-ink whitespace-nowrap group-hover:text-trailOrange transition-colors">
-            于新山看世界
-          </span>
-          <span class="text-xs sm:text-sm text-slateInk whitespace-nowrap">（创建测试中）</span>
-          <span class="hidden lg:inline-block font-mono text-[11px] tracking-[0.08em] text-slateInk border-l border-hairline pl-2.5 whitespace-nowrap">
-            Steven is thinking
-          </span>
-        </a>
+      <div class="pt-3 sm:pt-4">
+        <div class="flex items-center justify-between gap-4">
+          <!-- 左侧：站点标识 -->
+          <a href="#articles" class="flex items-baseline gap-2 sm:gap-2.5 shrink-0 group">
+            <span class="font-serif text-3xl sm:text-4xl font-bold tracking-tight leading-none text-ink whitespace-nowrap group-hover:text-trailOrange transition-colors">
+              于新山的寰宇视野
+            </span>
+            <span class="text-xs sm:text-sm text-slateInk whitespace-nowrap">（创建测试中）</span>
+            <span class="hidden lg:inline-block font-mono text-[11px] tracking-[0.08em] text-slateInk border-l border-hairline pl-2.5 whitespace-nowrap">
+              Steven is thinking
+            </span>
+          </a>
 
-        <!-- 右侧：状态标签 & 快速搜索按钮 -->
-        <div class="flex items-center gap-3 shrink-0">
+          <!-- 右侧：状态标签 & 快速搜索按钮 -->
+          <div class="flex items-center gap-3 shrink-0">
           <div class="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-full bg-white border border-hairline text-xs text-slateInk">
             <span class="w-1.5 h-1.5 rounded-full bg-trailOrange animate-pulse"></span>
             <span class="font-mono">NO.2026-12</span>
@@ -134,40 +135,72 @@
             <span class="hidden sm:inline">检索</span>
             <kbd class="hidden sm:inline font-mono text-[10px] px-1 py-0.5 bg-paper border border-hairline rounded text-slateInk">/</kbd>
           </button>
+          </div>
         </div>
+        <p class="mt-1.5 pb-2 sm:pb-3 font-mono text-[10px] sm:text-[11px] leading-none tracking-[0.02em] text-slateInk whitespace-nowrap">
+          Steven is watching ,thinkng , recording and learning.
+        </p>
       </div>
 
       <!-- 移动端横向滚动导航 -->
       <nav class="flex items-center gap-5 lg:gap-8 overflow-x-auto no-scrollbar py-2.5 border-t border-hairline/70 text-xs lg:text-sm font-medium text-slateInk">
-        <a href="#overview" class="whitespace-nowrap hover:text-trailOrange">Now</a>
+        <a href="#articles" class="whitespace-nowrap hover:text-trailOrange">文学哲学</a>
+        <a href="#gallery" class="whitespace-nowrap hover:text-trailOrange">光影快门</a>
         <a href="#trails" class="whitespace-nowrap hover:text-trailOrange">山野大观</a>
-        <a href="#gallery" class="whitespace-nowrap hover:text-trailOrange">拍摄记录</a>
-        <a href="#articles" class="whitespace-nowrap hover:text-trailOrange">文学记录</a>
-        <a href="#journal" class="whitespace-nowrap hover:text-trailOrange">科技产品世界</a>
+        <a href="#journal" class="whitespace-nowrap hover:text-trailOrange">科技世界</a>
       </nav>
     </div>
   </header>
 
+  <figure class="w-full overflow-hidden bg-paper">
+    <img
+      src="images/cover.jpg"
+      alt="海边浅滩，孩子与衔着球的狗"
+      class="w-full aspect-video max-h-[34rem] object-cover object-bottom"
+    >
+  </figure>
+
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
 
-    <!-- ==================== 1. Now：随手拍 ==================== -->
-    <section id="overview" class="pt-8 sm:pt-12 pb-14 border-b border-hairline">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <!-- ==================== 3. 文章（Editorial Articles） ==================== -->
+    <section id="articles" class="py-14 border-b border-hairline">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">01 / NOW</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">此时此刻</h2>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">01 / ESSAYS</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">文学哲学</h2>
+          <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">点开一个板块，进入阅读笔记。</p>
         </div>
-        <button type="button" id="nowEditToggle" class="self-start sm:self-auto px-3 py-1.5 rounded-full border border-hairline bg-white text-xs text-slateInk hover:text-ink hover:border-ink/30">编辑</button>
       </div>
 
-      <div id="nowBoard" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4"></div>
+      <div id="literatureStage"></div>
+    </section>
+
+    <!-- ==================== 5. 光影集（Photography Masonry） ==================== -->
+    <section id="gallery" class="py-14 border-b border-hairline">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">02 / PHOTO WORKS</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">光影快门</h2>
+          <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">发表摄影作品。点开可看拍摄信息和大图。</p>
+        </div>
+
+        <!-- 相册分类筛选 -->
+        <div id="galleryFilters" class="flex flex-wrap items-center gap-2">
+          <!-- 由 JS 渲染 -->
+        </div>
+      </div>
+
+      <!-- 杂志瀑布流相册 -->
+      <div id="galleryGrid" class="masonry-grid">
+        <!-- 由 JS 渲染 -->
+      </div>
     </section>
 
     <!-- ==================== 2. 越野志（Trail Log & 交互式轨迹海拔图） ==================== -->
     <section id="trails" class="py-14 border-b border-hairline">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">02 / SUMMITS &amp; RACES</p>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">03 / SUMMITS &amp; RACES</p>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">山野大观</h2>
         </div>
         <p class="text-xs sm:text-sm text-slateInk max-w-md">
@@ -277,53 +310,11 @@
       </div>
     </section>
 
-    <!-- ==================== 5. 光影集（Photography Masonry） ==================== -->
-    <section id="gallery" class="py-14 border-b border-hairline">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">03 / PHOTO WORKS</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">拍摄记录</h2>
-          <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">发表摄影作品。点开可看拍摄信息和大图。</p>
-        </div>
-
-        <!-- 相册分类筛选 -->
-        <div id="galleryFilters" class="flex flex-wrap items-center gap-2">
-          <!-- 由 JS 渲染 -->
-        </div>
-      </div>
-
-      <!-- 杂志瀑布流相册 -->
-      <div id="galleryGrid" class="masonry-grid">
-        <!-- 由 JS 渲染 -->
-      </div>
-    </section>
-
-    <!-- ==================== 3. 文章（Editorial Articles） ==================== -->
-    <section id="articles" class="py-14 border-b border-hairline">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">04 / ESSAYS</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">文学记录</h2>
-          <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">短文配一张图。点开可以读全文。</p>
-        </div>
-
-        <!-- 标签筛选器 -->
-        <div id="articleFilters" class="flex flex-wrap items-center gap-2">
-          <!-- 由 JS 渲染 -->
-        </div>
-      </div>
-
-      <!-- 极简杂志文章列表 -->
-      <div id="articleList" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- 由 JS 动态渲染 -->
-      </div>
-    </section>
-
     <!-- ==================== 6. 私密日记（Private Journal） ==================== -->
     <section id="journal" class="pt-14">
       <div class="mb-8">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">05 / PRODUCTS</p>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">科技产品世界</h2>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">04 / PRODUCTS</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">科技世界</h2>
         <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">发布公司正在做的产品。</p>
       </div>
 
@@ -361,25 +352,12 @@
   <footer class="border-t border-hairline bg-white py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateInk">
       <div class="flex items-center gap-3">
-        <span class="font-serif font-bold text-ink text-sm">于新山看世界</span>
+        <span class="font-serif font-bold text-ink text-sm">于新山的寰宇视野</span>
         <span class="font-mono">© 2026 Steven is thinking</span>
       </div>
       <p class="font-mono">BUILT WITH AI · MAINTAINED LOCALLY IN MARKDOWN</p>
     </div>
   </footer>
-
-  <div id="nowLockModal" class="fixed inset-0 z-50 hidden">
-    <div id="nowLockBackdrop" class="absolute inset-0 bg-ink/40 backdrop-blur-sm"></div>
-    <form id="nowLockForm" class="relative mx-auto mt-28 w-[min(100%-2rem,22rem)] bg-white border border-hairline rounded-2xl p-6 shadow-xl">
-      <p class="font-serif text-lg text-ink">编辑此时此刻</p>
-      <p class="text-xs text-slateInk mt-1 mb-4">口令正确后，才能更换这五张照片和地点。</p>
-      <input id="nowLockCode" type="password" autocomplete="current-password" enterkeyhint="done" placeholder="口令" class="w-full px-3 py-2 rounded-xl bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-trailOrange" />
-      <div class="flex justify-end gap-2 mt-4">
-        <button type="button" id="nowLockCancel" class="px-3 py-2 text-xs text-slateInk">取消</button>
-        <button type="submit" class="px-4 py-2 rounded-xl bg-ink text-white text-sm">解锁</button>
-      </div>
-    </form>
-  </div>
 
   <!-- ==================== 沉浸式文章阅读抽屉 (Modal/Drawer) ==================== -->
   <div id="articleModal" class="fixed inset-0 z-50 hidden">
@@ -452,7 +430,7 @@
         <input
           id="searchInput"
           type="text"
-          placeholder="搜索此时此刻、比赛、文学或产品..."
+          placeholder="搜索文学哲学、山野或产品..."
           class="flex-1 text-sm bg-transparent focus:outline-none text-ink"
         />
         <button onclick="closeSearchModal()" class="text-xs font-mono text-slateInk px-1.5 py-0.5 border border-hairline rounded">ESC</button>
@@ -883,72 +861,120 @@
     /* =========================================================================
        4. 文章列表与沉浸式阅读抽屉
        ========================================================================= */
-    const articleCategories = ['全部', '中国古典', '寰球风情'];
+    const literatureBoards = [
+      {
+        id: 'classical',
+        title: '中国古典文学研究',
+        children: [
+          { id: 'daodejing', title: '《道德经》研究', notes: [] },
+          { id: 'zhuangzi', title: '《庄子》研究', notes: [] },
+        ],
+      },
+      { id: 'figures', title: '寰宇人物', notes: [] },
+      { id: 'customs', title: '世间风情', notes: [] },
+    ];
+    let literaturePath = [];
 
-    function renderArticleFilters() {
-      const container = document.getElementById('articleFilters');
-      container.innerHTML = articleCategories
-        .map((cat) => {
-          const active = cat === activeArticleCategory;
-          return `
-            <button
-              onclick="filterArticles('${cat}')"
-              class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
-                active
-                  ? 'bg-ink text-white'
-                  : 'bg-white border border-hairline text-slateInk hover:text-ink hover:border-ink/30'
-              }"
-            >
-              ${cat}
-            </button>
-          `;
-        })
-        .join('');
-    }
-
-    function filterArticles(category) {
-      activeArticleCategory = category;
-      renderArticleFilters();
-      renderArticleList();
-    }
-
-    function renderArticleList() {
-      const container = document.getElementById('articleList');
-      const filtered =
-        activeArticleCategory === '全部'
-          ? articlesData
-          : articlesData.filter((a) => a.category === activeArticleCategory);
-
-      if (filtered.length === 0) {
-        container.innerHTML = '<div class="md:col-span-2 bg-white border border-dashed border-hairline rounded-2xl p-10 text-sm text-slateInk">这一类还没有随笔。</div>';
-        return;
+    function findLiteratureNode(id, nodes = literatureBoards) {
+      for (const node of nodes) {
+        if (node.id === id) return node;
+        if (node.children) {
+          const found = findLiteratureNode(id, node.children);
+          if (found) return found;
+        }
       }
+      return null;
+    }
 
-      container.innerHTML = filtered
-        .map(
-          (article) => `
-          <article
-            onclick="openArticleModal(${article.id})"
-            class="bg-white border border-hairline rounded-2xl overflow-hidden cursor-pointer group"
-          >
-            <div class="relative aspect-[16/9] overflow-hidden bg-zinc-200">
-              <img src="${article.img || ''}" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-5">
-              <div class="flex items-center gap-3 font-mono text-xs text-slateInk mb-2">
-                <span>${article.date}</span>
-                <span class="px-2 py-0.5 rounded bg-paper border border-hairline text-ink font-sans">${article.category}</span>
-                <span>阅读 ${article.readTime}</span>
-              </div>
-              <h3 class="font-serif text-lg font-bold text-ink group-hover:text-trailOrange transition-colors mb-2">
-                ${article.title}
-              </h3>
-              <p class="text-sm text-slateInk leading-relaxed line-clamp-2">${article.excerpt}</p>
-            </div>
-          </article>
-        `
-        )
-        .join('');
+    function collectReadingNotes(nodes = literatureBoards, list = []) {
+      nodes.forEach((node) => {
+        (node.notes || []).forEach((note) => list.push({ ...note, boardId: node.id, boardTitle: node.title }));
+        if (node.children) collectReadingNotes(node.children, list);
+      });
+      return list;
+    }
+
+    function literatureBoardCard(node) {
+      const detail = node.children
+        ? node.children.map((child) => child.title).join(' · ')
+        : `${(node.notes || []).length} 篇阅读笔记`;
+      return `
+        <button type="button" data-lit-enter="${node.id}" class="text-left bg-white border border-hairline rounded-2xl p-6 sm:p-8 hover:border-trailOrange transition-colors group">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink group-hover:text-trailOrange">${node.title}</h3>
+          <p class="text-sm text-slateInk mt-3 leading-relaxed">${detail}</p>
+          <span class="inline-block mt-5 text-xs font-medium text-ink group-hover:text-trailOrange">进入</span>
+        </button>
+      `;
+    }
+
+    function renderLiterature() {
+      const stage = document.getElementById('literatureStage');
+      if (!stage) return;
+      const current = literaturePath.length ? findLiteratureNode(literaturePath[literaturePath.length - 1]) : null;
+      const crumbs = literaturePath.map((id) => findLiteratureNode(id)).filter(Boolean);
+      const back = literaturePath.length
+        ? `<button type="button" data-lit-back class="mb-5 text-xs font-medium text-slateInk hover:text-trailOrange">返回</button>`
+        : '';
+      const crumb = crumbs.length
+        ? `<p class="font-mono text-[11px] tracking-wider text-trailOrange mb-4">${crumbs.map((item) => item.title).join(' / ')}</p>`
+        : '';
+      let body = '';
+      if (!current) {
+        body = `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">${literatureBoards.map(literatureBoardCard).join('')}</div>`;
+      } else if (current.children) {
+        body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${current.children.map(literatureBoardCard).join('')}</div>`;
+      } else if (!current.notes || current.notes.length === 0) {
+        body = '<div class="bg-white border border-dashed border-hairline rounded-2xl p-10 text-sm text-slateInk">这一板块还没有阅读笔记。</div>';
+      } else {
+        body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${current.notes.map((note) => `
+          <button type="button" data-lit-note="${note.id}" class="text-left bg-white border border-hairline rounded-2xl p-5 sm:p-6 hover:border-trailOrange transition-colors group">
+            <p class="font-mono text-[11px] text-slateInk mb-2">${note.date || ''}</p>
+            <h3 class="font-serif text-lg font-bold text-ink group-hover:text-trailOrange">${escapeHtml(note.title)}</h3>
+            ${note.excerpt ? `<p class="text-sm text-slateInk mt-2 leading-relaxed line-clamp-2">${escapeHtml(note.excerpt)}</p>` : ''}
+          </button>
+        `).join('')}</div>`;
+      }
+      stage.innerHTML = `${back}${crumb}${body}`;
+    }
+
+    function bindLiterature() {
+      const stage = document.getElementById('literatureStage');
+      if (!stage || stage.dataset.bound === 'true') return;
+      stage.dataset.bound = 'true';
+      stage.addEventListener('click', (event) => {
+        const enter = event.target.closest('[data-lit-enter]');
+        if (enter) {
+          literaturePath.push(enter.dataset.litEnter);
+          renderLiterature();
+          return;
+        }
+        if (event.target.closest('[data-lit-back]')) {
+          literaturePath.pop();
+          renderLiterature();
+          return;
+        }
+        const noteButton = event.target.closest('[data-lit-note]');
+        if (!noteButton) return;
+        const board = findLiteratureNode(literaturePath[literaturePath.length - 1]);
+        const note = board && (board.notes || []).find((item) => item.id === noteButton.dataset.litNote);
+        if (note) openReadingNote(board, note);
+      });
+    }
+
+    function openReadingNote(board, note) {
+      document.getElementById('modalArticleTag').textContent = `${board.title}${note.date ? ` · ${note.date}` : ''}`;
+      document.getElementById('modalArticleBody').innerHTML = `
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug mb-6">${escapeHtml(note.title)}</h2>
+        <div class="space-y-5 text-base text-ink/90 leading-[1.9]">
+          ${(note.content || []).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}
+        </div>
+        <div class="mt-10 pt-6 border-t border-hairline flex items-center justify-between text-xs font-mono text-slateInk">
+          <span>END OF NOTE</span>
+          <span>READING NOTES</span>
+        </div>
+      `;
+      document.getElementById('articleModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
     function openArticleModal(id) {
@@ -1281,7 +1307,7 @@
     const NOW_SLOT_KEY = 'yxs-now-slots';
     const NOW_EDIT_FLAG = 'yxs-now-editor';
     // 改这一行的文字，就是改「此时此刻」的编辑口令。
-    const NOW_EDIT_CODE = '此刻口令';
+    const NOW_EDIT_CODE = '001002003$';
     let nowSlots = null;
 
     function nowCanEdit() {
@@ -1653,41 +1679,27 @@
       const container = document.getElementById('searchResults');
       const q = query.toLowerCase();
 
-      const matchedArticles = articlesData.filter(
-        (a) => a.title.toLowerCase().includes(q) || a.category.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q)
+      const matchedArticles = collectReadingNotes().filter(
+        (note) => note.title.toLowerCase().includes(q) || note.boardTitle.toLowerCase().includes(q) || (note.excerpt || '').toLowerCase().includes(q)
       );
       const matchedTrails = trailsData.filter(
         (t) => t.title.toLowerCase().includes(q) || t.location.toLowerCase().includes(q) || (t.kind || '').toLowerCase().includes(q)
-      );
-      const matchedNow = ensureNowSlots().filter(
-        (slot) => slot.img && (slot.location || '').toLowerCase().includes(q)
       );
       const matchedProducts = readStore(PRODUCT_KEY).filter(
         (p) => p.name.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || (p.detail || '').toLowerCase().includes(q)
       );
 
       if (!query) {
-        container.innerHTML = '<div class="p-6 text-center text-xs text-slateInk">输入关键词，搜索此时此刻、比赛、文学或产品</div>';
+        container.innerHTML = '<div class="p-6 text-center text-xs text-slateInk">输入关键词，搜索文学哲学、山野或产品</div>';
         return;
       }
 
-      if (matchedArticles.length === 0 && matchedTrails.length === 0 && matchedNow.length === 0 && matchedProducts.length === 0) {
+      if (matchedArticles.length === 0 && matchedTrails.length === 0 && matchedProducts.length === 0) {
         container.innerHTML = `<div class="p-6 text-center text-xs text-slateInk">未找到与 “${escapeHtml(query)}” 相关的内容</div>`;
         return;
       }
 
       let html = '';
-      matchedNow.forEach((n) => {
-        html += `
-          <button onclick="closeSearchModal(); location.href='#overview';" class="w-full text-left px-3 py-2.5 hover:bg-paper rounded-lg flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <span class="text-[10px] font-mono text-trailOrange mr-2">Now</span>
-              <span class="text-sm font-medium text-ink">${escapeHtml(n.location || '未标注地点')}</span>
-            </div>
-            <span class="font-mono text-xs text-slateInk shrink-0">照片</span>
-          </button>
-        `;
-      });
       matchedTrails.forEach((t) => {
         html += `
           <button onclick="closeSearchModal(); selectTrail('${t.id}'); location.href='#trails';" class="w-full text-left px-3 py-2.5 hover:bg-paper rounded-lg flex items-center justify-between">
@@ -1701,19 +1713,19 @@
       });
       matchedArticles.forEach((a) => {
         html += `
-          <button onclick="closeSearchModal(); openArticleModal(${a.id});" class="w-full text-left px-3 py-2.5 hover:bg-paper rounded-lg flex items-center justify-between">
+          <button onclick="closeSearchModal(); location.href='#articles';" class="w-full text-left px-3 py-2.5 hover:bg-paper rounded-lg flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-mono text-slateInk mr-2">文学记录</span>
-              <span class="text-sm font-medium text-ink">${a.title}</span>
+              <span class="text-[10px] font-mono text-slateInk mr-2">文学哲学</span>
+              <span class="text-sm font-medium text-ink">${escapeHtml(a.title)}</span>
             </div>
-            <span class="font-mono text-xs text-slateInk">${a.date}</span>
+            <span class="font-mono text-xs text-slateInk">${escapeHtml(a.boardTitle)}</span>
           </button>
         `;
       });
       matchedProducts.forEach((p) => {
         html += `
           <button onclick="closeSearchModal(); location.href='#journal';" class="w-full text-left px-3 py-2.5 hover:bg-paper rounded-lg">
-            <span class="text-[10px] font-mono text-slateInk mr-2">科技产品世界</span>
+            <span class="text-[10px] font-mono text-slateInk mr-2">科技世界</span>
             <span class="text-sm font-medium text-ink">${escapeHtml(p.name)}</span>
           </button>
         `;
@@ -1752,14 +1764,11 @@
        9. 初始化渲染
        ========================================================================= */
     window.addEventListener('DOMContentLoaded', () => {
-      bindNowEdit();
-      bindNowBoard();
-      renderNow();
       bindProductForm();
       renderProducts();
       selectTrail('moganshan');
-      renderArticleFilters();
-      renderArticleList();
+      bindLiterature();
+      renderLiterature();
       renderGalleryFilters();
       renderGalleryGrid();
     });
