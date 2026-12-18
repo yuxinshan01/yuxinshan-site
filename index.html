@@ -893,7 +893,40 @@
         path: [],
         boards: [
           { id: 'daodejing', title: '《道德经》研究', notes: [] },
-          { id: 'zhuangzi', title: '《庄子》研究', notes: [] },
+          {
+            id: 'zhuangzi',
+            title: '《庄子》研究',
+            notes: [
+              {
+                id: 'weizhu-dazongshi',
+                title: '崂山蔚竹观里的大宗师-庄子《大宗师》',
+                date: '2026年12月6日',
+                excerpt: '那几年住在青岛，最爱爬崂山。',
+                content: [
+                  '那几年住在青岛，最爱爬崂山。',
+                  '爬崂山，我最爱北九水那一段。',
+                  '先到七水村老支书家里喝一顿野樱桃酿的果酒，在他家住一夜，第二天徒步逛北九水。',
+                  '北九水有两个好玩的地方，潮音瀑和蔚竹观。',
+                  '每次必到蔚竹观祈福，向道人讨水喝，歇脚。',
+                  '蔚竹观是藏在北九水里面的幽静道观。很小，很静，很美。',
+                  { type: 'img', src: 'images/weizhu-gate.jpg', alt: '崂山蔚竹观山门' },
+                  '蔚竹观大照壁上刻有一段文字，这段文字少见于道家其他宫观。文字优美大气，雄浑，深刻，睿智。读完令我赞叹神往，念念不忘。',
+                  '夫道，有情有信，无为无形。可传而不可受，可得而不可见。自本自根，未有天地，自古以固存。神鬼神帝，生天生地。在太极之先而不为高，在六极之下而不为深，先天地生而不为久，长于上古而不为老。',
+                  { type: 'img', src: 'images/weizhu-inscription.jpg', alt: '蔚竹观照壁上的《大宗师》铭文' },
+                  '回家查证此文出在《庄子.大宗师》原来是南华真人的话语。怪不得道家奉为至宝，镌刻在道观照壁之上。《大宗师》是庄子整本书稿中，最最精彩的一节。摘抄几段：1、真人的定义：',
+                  '何谓真人？古之真人，不逆寡，不雄成，不谟士。若然者，过而弗悔，当而不自得也。若然者，登高不栗，入水不濡，入火不热。是知之能登假于道者也若此。',
+                  '2、真人的生理状态：',
+                  '古之真人，其寝不梦，其觉无忧，其食不甘，其息深深。真人之息以踵，众人之息以喉。屈服者，其嗌言若哇。其耆欲深者，其天机浅。',
+                  '3、女偊真人的修炼次第：',
+                  '叁日而后能外天下；已外天下矣，吾又守之，七日而后能外物；已外物矣，吾又守之，九日而后能外生；已外生矣，而后能朝彻；朝彻而后能见独；见独而后能无古今；无古今而后能入于不死不生。杀生者不死，生生者不生。其为物无不将也，无不迎也，无不毁也，无不成也。其名为撄宁。',
+                  '4、何谓坐忘：',
+                  '堕肢体，黜聪明，离形去知，同于大通，此谓坐忘。',
+                  { type: 'img', src: 'images/weizhu-book.jpg', alt: '《庄子》书页，坐忘一段' },
+                  '《大宗师》一文定义了真人，真人的状态，真人的修行次第，有这么深刻的理论基础，此书必然被道门所信奉，成为道教徒的必须功课。',
+                ],
+              },
+            ],
+          },
         ],
       },
     ];
@@ -1008,7 +1041,12 @@
       document.getElementById('modalArticleBody').innerHTML = `
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug mb-6">${escapeHtml(note.title)}</h2>
         <div class="space-y-5 text-base text-ink/90 leading-[1.9]">
-          ${(note.content || []).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}
+          ${(note.content || []).map((block) => {
+            if (block && block.type === 'img') {
+              return `<figure><img src="${escapeHtml(block.src)}" alt="${escapeHtml(block.alt || '')}" class="w-full rounded-xl"></figure>`;
+            }
+            return `<p>${escapeHtml(typeof block === 'string' ? block : (block.text || ''))}</p>`;
+          }).join('')}
         </div>
         <div class="mt-10 pt-6 border-t border-hairline flex items-center justify-between text-xs font-mono text-slateInk">
           <span>END OF NOTE</span>
