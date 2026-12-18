@@ -1325,14 +1325,10 @@
       modal.dataset.kind = 'note';
       modal.dataset.noteId = note.id;
       document.title = `${note.title} · 于新山的寰宇视野`;
-      const located = findNoteById(note.id);
-      const piece = (located && readingSections.find((item) => item.key === located.sectionKey)) || {};
-      const pieceName = piece.pieceName || '短文';
       document.getElementById('modalArticleTag').textContent = `${board.title}${note.date ? ` · ${note.date}` : ''}`;
       document.getElementById('modalArticleBody').innerHTML = `
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug mb-4">${escapeHtml(note.title)}</h2>
         <div class="mb-8">
-          <p class="text-xs text-slateInk mb-2">这篇${pieceName}的链接。发给朋友后，打开就是这一篇。</p>
           <div class="flex items-stretch gap-2">
             <input id="noteShareUrl" readonly value="${escapeHtml(shareUrl)}" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-hairline font-mono text-[11px] text-slateInk">
             <button type="button" id="noteCopyLink" class="shrink-0 px-3 py-2 rounded-xl bg-ink text-white text-sm hover:bg-trailOrange transition-colors">复制链接</button>
