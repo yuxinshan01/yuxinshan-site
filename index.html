@@ -1799,7 +1799,7 @@
       return /\.(jpe?g|png|gif|webp|heic|heif)$/i.test(file.name || '');
     }
 
-    const GALLERY_MAX_BYTES = 10 * 1024 * 1024;
+    const GALLERY_MAX_BYTES = 20 * 1024 * 1024;
 
     async function prepareGalleryImage(file) {
       if (!isGalleryImage(file)) throw new Error('type');
@@ -1900,7 +1900,7 @@
       const dateDefault = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
       const uploadForm = `
         <form id="galleryUploadForm" class="mb-3 bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-4">
-          <p class="text-xs text-slateInk">上传高清照片。单张不超过 10MB。</p>
+          <p class="text-xs text-slateInk">上传高清照片。单张不超过 20MB。</p>
           <label class="block text-xs text-slateInk">
             作品名字
             <input name="title" type="text" required maxlength="40" placeholder="给这张照片起个名字" class="mt-1.5 w-full px-3 py-2 rounded-xl bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-trailOrange">
@@ -2092,7 +2092,7 @@
           renderGalleryStage();
         } catch (err) {
           const quota = err && (err.name === 'QuotaExceededError' || err.code === 22);
-          showToast(err && err.message === 'size' ? '单张照片不能超过 10MB' : (quota || (err && err.message === 'space')) ? '这台浏览器剩下的空间不够存这张照片' : '上传没有成功，请再试一次');
+          showToast(err && err.message === 'size' ? '单张照片不能超过 20MB' : (quota || (err && err.message === 'space')) ? '这台浏览器剩下的空间不够存这张照片' : '上传没有成功，请再试一次');
           submit.disabled = false;
         }
       });
