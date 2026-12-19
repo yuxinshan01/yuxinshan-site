@@ -6,7 +6,8 @@
     "date": "2014-07-02",
     "place": "莫斯科",
     "city": "莫斯科",
-    "img": "images/gallery/mxtpk59umb2v.jpg"
+    "img": "images/gallery/mxtpk59umb2v.jpg",
+    "thumb": "images/gallery/thumbs/mxtpk59umb2v.jpg"
   },
   {
     "id": "mxtrm0um9d04",
@@ -15,7 +16,8 @@
     "date": "2026-12-19",
     "place": "莫斯科",
     "city": "莫斯科",
-    "img": "images/gallery/mxtrm0um9d04.jpg"
+    "img": "images/gallery/mxtrm0um9d04.jpg",
+    "thumb": "images/gallery/thumbs/mxtrm0um9d04.jpg"
   },
   {
     "id": "mxtruqohik0k",
@@ -24,7 +26,8 @@
     "date": "2026-12-19",
     "place": "莫斯科",
     "city": "莫斯科",
-    "img": "images/gallery/mxtruqohik0k.jpg"
+    "img": "images/gallery/mxtruqohik0k.jpg",
+    "thumb": "images/gallery/thumbs/mxtruqohik0k.jpg"
   },
   {
     "id": "mxttubtidbk6",
@@ -33,7 +36,8 @@
     "date": "2026-12-19",
     "place": "慕尼黑",
     "city": "慕尼黑",
-    "img": "images/gallery/mxttubtidbk6.jpg"
+    "img": "images/gallery/mxttubtidbk6.jpg",
+    "thumb": "images/gallery/thumbs/mxttubtidbk6.jpg"
   },
   {
     "id": "mxttvjafawax",
@@ -42,7 +46,8 @@
     "date": "2026-12-19",
     "place": "慕尼黑",
     "city": "慕尼黑",
-    "img": "images/gallery/mxttvjafawax.jpg"
+    "img": "images/gallery/mxttvjafawax.jpg",
+    "thumb": "images/gallery/thumbs/mxttvjafawax.jpg"
   },
   {
     "id": "mxtufs4d5e46",
@@ -51,7 +56,8 @@
     "date": "2026-12-19",
     "place": "巴黎",
     "city": "巴黎",
-    "img": "images/gallery/mxtufs4d5e46.jpg"
+    "img": "images/gallery/mxtufs4d5e46.jpg",
+    "thumb": "images/gallery/thumbs/mxtufs4d5e46.jpg"
   },
   {
     "id": "mxtujngcjw2f",
@@ -60,6 +66,7 @@
     "date": "2026-12-19",
     "place": "巴黎",
     "city": "巴黎",
-    "img": "images/gallery/mxtujngcjw2f.jpg"
+    "img": "images/gallery/mxtujngcjw2f.jpg",
+    "thumb": "images/gallery/thumbs/mxtujngcjw2f.jpg"
   }
 ]
