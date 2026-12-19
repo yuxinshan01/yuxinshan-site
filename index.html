@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>如是见 如是闻 如是记录 · Steven is thinking</title>
+  <title>如是见闻 如实记录 · Steven is thinking</title>
 
   <!-- 引入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -117,7 +117,7 @@
           <!-- 左侧：站点标识 -->
           <a href="#philosophy" class="flex items-baseline gap-2 sm:gap-2.5 shrink-0 group">
             <span class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#FF0000] whitespace-nowrap" style="line-height: 1.45">
-              如是见 如是闻 如是记录
+              如是见闻 如实记录
             </span>
             <span class="text-xs sm:text-sm leading-normal text-slateInk whitespace-nowrap">（网站测试期）</span>
           </a>
@@ -166,13 +166,21 @@
 
     <!-- ==================== 哲学研究 ==================== -->
     <section id="philosophy" class="py-14 border-b border-hairline">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">01 / PHILOSOPHY</p>
           <h2 id="philosophyHeading" class="font-serif text-2xl sm:text-3xl font-bold text-ink">哲学研究<span class="ml-1.5 align-baseline font-sans text-sm sm:text-base font-normal tracking-normal text-slateInk">（1 篇学习笔记）</span></h2>
           <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">点开一个子栏目，进入学习笔记。</p>
         </div>
       </div>
+
+      <figure class="mb-8 overflow-hidden rounded-2xl border border-hairline bg-zinc-100">
+        <img
+          src="images/philosophy-books.jpg?v=1"
+          alt="书架上立着哲学和思想类书籍"
+          class="block w-full h-44 sm:h-56 md:h-64 object-cover object-center"
+        >
+      </figure>
 
       <div id="philosophyStage"></div>
     </section>
@@ -200,13 +208,21 @@
 
     <!-- ==================== 5. 光影集（Photography Masonry） ==================== -->
     <section id="gallery" class="py-14 border-b border-hairline">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">03 / PHOTO WORKS</p>
           <h2 id="galleryHeading" class="font-serif text-2xl sm:text-3xl font-bold text-ink">光影快门<span class="ml-1.5 align-baseline font-sans text-sm sm:text-base font-normal tracking-normal text-slateInk">（7 张作品）</span></h2>
           <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">点开一个子栏目，看照片，也可以留言。</p>
         </div>
       </div>
+
+      <figure class="mb-8 overflow-hidden rounded-2xl border border-hairline bg-zinc-100">
+        <img
+          src="images/gallery-banner.jpg?v=2"
+          alt="几个人撑着伞并肩向前走"
+          class="block w-full h-44 sm:h-56 md:h-64 object-cover object-center"
+        >
+      </figure>
 
       <div id="galleryStage"></div>
     </section>
@@ -218,111 +234,8 @@
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">04 / SUMMITS &amp; RACES</p>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">山野大观</h2>
         </div>
-        <p class="text-xs sm:text-sm text-slateInk max-w-md">
-          写下登山或越野比赛。点开一场，看路线、海拔，以及赛后留下的话。
-        </p>
       </div>
 
-      <!-- 3场精选越野活动卡片 -->
-      <div id="trailCardsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <!-- 由 JS 动态渲染 -->
-      </div>
-
-      <!-- 主视觉面板：轨迹示意 + 海拔爬升剖面图 + 完赛详情 -->
-      <div class="bg-white border border-hairline rounded-2xl p-5 sm:p-7">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- 左侧：交互式海拔剖面图 & 路线示意 (8列) -->
-          <div class="lg:col-span-8">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span id="trailActiveBadge" class="px-2 py-0.5 rounded bg-trailOrangeLight text-trailOrange font-mono text-[11px] font-medium">
-                    GPX RECORD
-                  </span>
-                  <h3 id="trailActiveTitle" class="font-serif text-xl font-bold text-ink">莫干山 30K 越野赛</h3>
-                </div>
-                <p id="trailActiveMeta" class="font-mono text-xs text-slateInk mt-1">
-                  2026.10.24 · 浙江德清 · 多云 16°C
-                </p>
-              </div>
-
-              <!-- 悬停实时读数指示器 -->
-              <div class="flex items-center gap-4 px-3.5 py-2 rounded-xl bg-paper border border-hairline font-mono text-xs tabular-nums">
-                <div>
-                  <span class="text-slateInk block text-[10px]">当前里程</span>
-                  <span id="hoverKm" class="font-semibold text-ink">0.0 km</span>
-                </div>
-                <div class="w-px h-6 bg-hairline"></div>
-                <div>
-                  <span class="text-slateInk block text-[10px]">海拔高度</span>
-                  <span id="hoverEle" class="font-semibold text-trailOrange">120 m</span>
-                </div>
-                <div class="w-px h-6 bg-hairline"></div>
-                <div>
-                  <span class="text-slateInk block text-[10px]">瞬时坡度</span>
-                  <span id="hoverGrade" class="font-semibold text-ink">+4.2%</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 交互式 SVG 海拔剖面图容器 -->
-            <div class="relative w-full bg-paper border border-hairline rounded-xl p-3 sm:p-4 select-none">
-              <div class="flex items-center justify-between text-[10px] font-mono text-slateInk mb-2">
-                <span>ELEVATION PROFILE (M)</span>
-                <span id="hoverLandmark" class="text-trailOrange font-sans font-medium">起点 · 郡安里草坪</span>
-              </div>
-              <div id="elevationChartWrapper" class="relative w-full h-52 sm:h-60 cursor-crosshair touch-none">
-                <!-- SVG 由 JS 动态绘制 -->
-              </div>
-            </div>
-
-            <!-- 极简路线拓扑示意条 -->
-            <div class="mt-4 flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-paper border border-hairline/80 text-xs">
-              <div class="flex items-center gap-2 text-slateInk">
-                <svg class="w-4 h-4 text-trailOrange shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span id="trailRouteDesc" class="truncate">竹林土路 60% · 石阶古道 25% · 机耕道 15%</span>
-              </div>
-              <span class="font-mono text-[11px] text-slateInk shrink-0">GPX 1.1</span>
-            </div>
-          </div>
-
-          <!-- 右侧：核心数据矩阵 & 完赛笔记 (4列) -->
-          <div class="lg:col-span-4 flex flex-col justify-between h-full">
-            <div class="grid grid-cols-2 gap-3 mb-6">
-              <div class="p-3.5 rounded-xl bg-paper border border-hairline">
-                <span class="text-[11px] text-slateInk block">总距离</span>
-                <span id="trailStatDist" class="font-mono text-xl font-semibold text-ink tabular-nums">30.4 km</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-paper border border-hairline">
-                <span class="text-[11px] text-slateInk block">累计爬升</span>
-                <span id="trailStatGain" class="font-mono text-xl font-semibold text-trailOrange tabular-nums">+1,520 m</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-paper border border-hairline">
-                <span class="text-[11px] text-slateInk block">完赛用时</span>
-                <span id="trailStatTime" class="font-mono text-xl font-semibold text-ink tabular-nums">03:48:15</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-paper border border-hairline">
-                <span class="text-[11px] text-slateInk block">平均配速</span>
-                <span id="trailStatPace" class="font-mono text-xl font-semibold text-ink tabular-nums">7'30"/km</span>
-              </div>
-            </div>
-
-            <div class="p-5 rounded-xl bg-paper border border-hairline flex-1">
-              <p class="font-mono text-[11px] uppercase tracking-wider text-slateInk mb-2">FINISH NOTES / 完赛笔记</p>
-              <p id="trailActiveNote" class="text-sm text-ink/90 leading-relaxed">
-                前半程竹海路段湿度很大，青苔石阶需要格外注意落脚。CP2 之后进入连续防火道爬升，节奏控制得比去年从容，下坡时双腿肌肉耐力明显提升。
-              </p>
-              <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-xs text-slateInk font-mono">
-                <span id="trailGear">鞋履: Salomon S/Lab Genesis</span>
-                <span class="text-trailOrange">★ 完赛</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- ==================== 6. 私密日记（Private Journal） ==================== -->
@@ -367,7 +280,7 @@
   <footer class="border-t border-hairline bg-white py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateInk">
       <div class="flex items-center gap-3">
-        <span class="font-serif font-bold text-[#FF0000] text-sm">如是见 如是闻 如是记录</span>
+        <span class="font-serif font-bold text-[#FF0000] text-sm">如是见闻 如实记录</span>
         <span class="font-mono">© 2026 Steven is thinking</span>
       </div>
       <p class="font-mono">BUILT WITH AI · MAINTAINED LOCALLY IN MARKDOWN</p>
@@ -467,81 +380,7 @@
        1. 数据源定义（越野活动、文章、相册、月度趋势）
        ========================================================================= */
 
-    const trailsData = [
-      {
-        id: 'moganshan',
-        kind: '越野赛',
-        title: '莫干山 30K 越野赛',
-        date: '2026.10.24',
-        location: '浙江德清',
-        weather: '多云 16°C',
-        distance: '30.4 km',
-        elevationGain: '+1,520 m',
-        duration: '03:48:15',
-        pace: '7\'30"/km',
-        routeDesc: '竹林土路 60% · 石阶古道 25% · 机耕道 15%',
-        gear: 'Salomon S/Lab Genesis',
-        note: '前半程竹海路段湿度很大，青苔石阶需要格外注意落脚。CP2 之后进入连续防火道爬升，节奏控制得比去年从容，下坡时双腿肌肉耐力明显提升。',
-        points: [
-          { km: 0, ele: 120, grade: '+0.0%', landmark: '起点 · 郡安里草坪' },
-          { km: 4.5, ele: 410, grade: '+6.4%', landmark: '莫干山竹海古道' },
-          { km: 9.2, ele: 680, grade: '+5.7%', landmark: 'CP1 · 剑池观景台' },
-          { km: 14.0, ele: 340, grade: '-7.1%', landmark: '碧坞村补给点' },
-          { km: 19.8, ele: 790, grade: '+7.8%', landmark: '塔山防火道最高点' },
-          { km: 24.5, ele: 510, grade: '-5.9%', landmark: 'CP2 · 裸心谷林道' },
-          { km: 27.6, ele: 260, grade: '-8.0%', landmark: '最后急降竹林' },
-          { km: 30.4, ele: 125, grade: '-4.8%', landmark: '终点 · 郡安里' },
-        ],
-      },
-      {
-        id: 'maclehose',
-        kind: '越野拉练',
-        title: '香港麦理浩径拉练',
-        date: '2026.11.15',
-        location: '香港西贡 · 1-3段',
-        weather: '晴朗 21°C',
-        distance: '24.8 km',
-        elevationGain: '+1,180 m',
-        duration: '03:12:40',
-        pace: '7\'46"/km',
-        routeDesc: '海岸山径 45% · 阶梯爬升 35% · 水泥路 20%',
-        gear: 'HOKA Tecton X 2',
-        note: '清晨六点从北潭涌出发，浪茄湾的蓝绿色海面美得让人忍不住停下拍照。鸡公山那段连续石阶暴晒，幸好带足了电解质盐丸，整体体感很扎实。',
-        points: [
-          { km: 0, ele: 35, grade: '+0.0%', landmark: '起点 · 北潭涌' },
-          { km: 5.2, ele: 190, grade: '+3.0%', landmark: '万宜水库东坝' },
-          { km: 9.6, ele: 314, grade: '+2.8%', landmark: '西湾山山脊' },
-          { km: 13.5, ele: 20, grade: '-7.5%', landmark: '咸田湾沙滩' },
-          { km: 17.8, ele: 399, grade: '+8.8%', landmark: '鸡公山顶' },
-          { km: 21.4, ele: 240, grade: '-4.4%', landmark: '画眉山林径' },
-          { km: 24.8, ele: 110, grade: '-3.8%', landmark: '终点 · 企岭下' },
-        ],
-      },
-      {
-        id: 'wugongshan',
-        kind: '登山',
-        title: '武功山秋日穿越',
-        date: '2026.09.19',
-        location: '江西萍乡 · 沈子村至龙山村',
-        weather: '山顶大雾 11°C',
-        distance: '36.2 km',
-        elevationGain: '+2,240 m',
-        duration: '05:42:10',
-        pace: '9\'27"/km',
-        routeDesc: '高山草甸 55% · 乱石陡坡 30% · 木栈道 15%',
-        gear: 'Kailas FUGA EX 3',
-        note: '九月的高山草甸开始泛黄，发云界到绝望坡一路云海翻涌。后半程突遇浓雾降温，立刻穿上轻量化冲锋衣，切身体会到高海拔越野敬畏天气的重要性。',
-        points: [
-          { km: 0, ele: 520, grade: '+0.0%', landmark: '起点 · 沈子村' },
-          { km: 7.5, ele: 1580, grade: '+14.1%', landmark: '九龙山铁蹄峰' },
-          { km: 13.2, ele: 1918, grade: '+5.9%', landmark: '金顶最高点' },
-          { km: 19.5, ele: 1620, grade: '-4.7%', landmark: '吊马桩草甸' },
-          { km: 25.4, ele: 1780, grade: '+2.7%', landmark: '绝望坡垭口' },
-          { km: 31.0, ele: 1240, grade: '-9.6%', landmark: '发云界下撤' },
-          { km: 36.2, ele: 490, grade: '-14.4%', landmark: '终点 · 龙山村' },
-        ],
-      },
-    ];
+    const trailsData = [];
 
     const articlesData = [
       {
@@ -606,7 +445,7 @@
     const GALLERY_KEY = 'yxs-gallery-photos';
     const galleryBoards = [
       { id: 'scenery', title: '景物瞬间' },
-      { id: 'portrait', title: '人物写实' },
+      { id: 'portrait', title: '人物写真' },
     ];
     let galleryBoardId = '';
     let lightboxPhotos = [];
@@ -662,6 +501,7 @@
        ========================================================================= */
     function renderTrailCards() {
       const container = document.getElementById('trailCardsContainer');
+      if (!container) return;
       container.innerHTML = trailsData
         .map((trail) => {
           const isActive = trail.id === activeTrailId;
@@ -694,7 +534,7 @@
     function selectTrail(id) {
       activeTrailId = id;
       const trail = trailsData.find((t) => t.id === id);
-      if (!trail) return;
+      if (!trail || !document.getElementById('trailActiveTitle')) return;
 
       renderTrailCards();
 
@@ -1369,7 +1209,7 @@
       const modal = document.getElementById('articleModal');
       modal.dataset.kind = 'note';
       modal.dataset.noteId = note.id;
-      document.title = `${note.title} · 如是见 如是闻 如是记录`;
+      document.title = `${note.title} · 如是见闻 如实记录`;
       const located = findNoteById(note.id);
       const written = located && located.sectionKey === 'literature' ? literatureWrittenLine(note) : '';
       document.getElementById('modalArticleTag').textContent = `${board.title}${note.date ? ` · ${note.date}` : ''}`;
@@ -2770,7 +2610,6 @@
     window.addEventListener('DOMContentLoaded', () => {
       bindProductForm();
       renderProducts();
-      selectTrail('moganshan');
       bindReadingSections();
       ensureEngage().then(() => {
         readingSections.forEach((section) => renderReadingSection(section));
