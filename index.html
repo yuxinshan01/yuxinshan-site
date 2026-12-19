@@ -196,7 +196,7 @@
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">03 / PHOTO WORKS</p>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">光影快门</h2>
-          <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">点开一个子栏目，上传照片。</p>
+          <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">点开一个子栏目，看照片，也可以留言。</p>
         </div>
       </div>
 
@@ -602,6 +602,9 @@
     ];
     let galleryBoardId = '';
     let lightboxPhotos = [];
+    let galleryAskCode = false;
+    const GALLERY_EDIT_FLAG = 'yxs-gallery-editor';
+    const GALLERY_EDIT_CODE = 'Ylyt$$$';
 
     const monthlyTrendData = {
       run: {
@@ -1726,6 +1729,62 @@
       return dataUrl;
     }
 
+    function galleryCanEdit() {
+      try {
+        return localStorage.getItem(GALLERY_EDIT_FLAG) === '1';
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function setGalleryEditing(on) {
+      try {
+        if (on) localStorage.setItem(GALLERY_EDIT_FLAG, '1');
+        else localStorage.removeItem(GALLERY_EDIT_FLAG);
+      } catch (err) {
+        showToast('这台浏览器存不下编辑状态');
+        return;
+      }
+      galleryAskCode = false;
+      renderGalleryStage();
+    }
+
+    function galleryCommentId(boardId) {
+      return `gallery-${boardId}`;
+    }
+
+    function renderGalleryComments(boardId) {
+      const box = document.getElementById('galleryComments');
+      if (!box || !boardId) return;
+      const stats = noteStats(galleryCommentId(boardId));
+      const comments = stats.comments.map((comment) => `
+        <article class="py-3 border-b border-hairline last:border-b-0">
+          <div class="flex items-baseline justify-between gap-3">
+            <span class="text-sm font-medium text-ink">${escapeHtml(comment.name || '读者')}</span>
+            <span class="font-mono text-[11px] text-slateInk">${escapeHtml(comment.time || '')}</span>
+          </div>
+          <p class="text-sm text-ink/90 leading-relaxed mt-1">${escapeHtml(comment.text || '')}</p>
+        </article>
+      `).join('');
+      const status = engageState === 'loading'
+        ? '<p class="mt-3 text-xs text-slateInk">正在读取留言。</p>'
+        : engageState === 'error'
+          ? '<p class="mt-3 text-xs text-slateInk">留言暂时没有连上，请稍后再试。</p>'
+          : '';
+      box.innerHTML = `
+        <h4 class="font-serif text-xl font-bold text-ink mb-3">留言</h4>
+        <form id="galleryCommentForm" class="space-y-3">
+          <input name="name" type="text" maxlength="24" placeholder="名字，可以不填" class="w-full px-3 py-2 rounded-xl bg-white border border-hairline text-sm text-ink focus:outline-none focus:border-trailOrange">
+          <textarea name="text" required maxlength="500" rows="3" placeholder="写下留言" class="w-full px-3 py-2 rounded-xl bg-white border border-hairline text-sm text-ink focus:outline-none focus:border-trailOrange"></textarea>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-ink text-white text-sm hover:bg-trailOrange transition-colors">发表留言</button>
+        </form>
+        ${status}
+        <div class="mt-5">
+          ${comments || '<p class="text-sm text-slateInk">还没有留言。</p>'}
+        </div>
+      `;
+    }
+
     function renderGalleryStage() {
       const stage = document.getElementById('galleryStage');
       if (!stage) return;
@@ -1752,10 +1811,8 @@
       const photos = photosForBoard(board.id);
       const today = new Date();
       const dateDefault = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-      stage.innerHTML = `
-        <button type="button" data-gallery-back class="mb-5 text-xs font-medium text-slateInk hover:text-trailOrange">返回</button>
-        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-6">${board.title}</h3>
-        <form id="galleryUploadForm" class="mb-8 bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-4">
+      const uploadForm = `
+        <form id="galleryUploadForm" class="mb-3 bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-4">
           <p class="text-xs text-slateInk">上传高清照片。单张建议不超过 4MB，过大时会自动压缩，仍尽量保留清晰度。</p>
           <label class="block text-xs text-slateInk">
             作品名字
@@ -1777,6 +1834,21 @@
           </div>
           <button type="submit" class="px-4 py-2 rounded-xl bg-ink text-white text-sm hover:bg-trailOrange transition-colors">上传作品</button>
         </form>
+        <button type="button" data-gallery-lock class="mb-8 text-xs text-slateInk hover:text-trailOrange">收起上传</button>
+      `;
+      const ownerTools = galleryCanEdit()
+        ? uploadForm
+        : galleryAskCode
+          ? `<form id="galleryLockForm" class="mb-8 flex flex-wrap items-center gap-2">
+              <input name="code" type="password" autocomplete="current-password" placeholder="上传口令" class="px-3 py-2 rounded-xl bg-white border border-hairline text-sm text-ink focus:outline-none focus:border-trailOrange">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-ink text-white text-sm hover:bg-trailOrange transition-colors">确认</button>
+              <button type="button" data-gallery-lock-cancel class="px-3 py-2 text-xs text-slateInk hover:text-ink">取消</button>
+            </form>`
+          : `<button type="button" data-gallery-unlock class="mb-8 text-xs text-slateInk hover:text-trailOrange">上传照片</button>`;
+      stage.innerHTML = `
+        <button type="button" data-gallery-back class="mb-5 text-xs font-medium text-slateInk hover:text-trailOrange">返回</button>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-6">${board.title}</h3>
+        ${ownerTools}
         ${photos.length
           ? `<div class="masonry-grid">${photos.map((photo) => `
             <figure class="masonry-item bg-white border border-hairline rounded-2xl overflow-hidden">
@@ -1793,7 +1865,17 @@
             </figure>
           `).join('')}</div>`
           : '<div class="bg-white border border-dashed border-hairline rounded-2xl p-10 text-sm text-slateInk">这一栏目还没有作品。</div>'}
+        <section id="galleryComments" class="mt-10"></section>
       `;
+      renderGalleryComments(board.id);
+      ensureEngage().then(() => {
+        if (galleryBoardId !== board.id) return;
+        engageState = 'ready';
+        renderGalleryComments(board.id);
+      }).catch(() => {
+        if (galleryBoardId !== board.id) return;
+        renderGalleryComments(board.id);
+      });
     }
 
     function bindGallerySection() {
@@ -1803,7 +1885,25 @@
       stage.addEventListener('click', (event) => {
         if (event.target.closest('[data-gallery-back]')) {
           galleryBoardId = '';
+          galleryAskCode = false;
           renderGalleryStage();
+          return;
+        }
+        if (event.target.closest('[data-gallery-unlock]')) {
+          galleryAskCode = true;
+          renderGalleryStage();
+          const codeInput = stage.querySelector('#galleryLockForm [name="code"]');
+          if (codeInput) codeInput.focus();
+          return;
+        }
+        if (event.target.closest('[data-gallery-lock-cancel]')) {
+          galleryAskCode = false;
+          renderGalleryStage();
+          return;
+        }
+        if (event.target.closest('[data-gallery-lock]')) {
+          setGalleryEditing(false);
+          showToast('已收起上传');
           return;
         }
         const enter = event.target.closest('[data-gallery-enter]');
@@ -1817,8 +1917,51 @@
         openGalleryLightbox(photoBtn.dataset.galleryPhoto);
       });
       stage.addEventListener('submit', async (event) => {
+        const lockForm = event.target.closest('#galleryLockForm');
+        if (lockForm) {
+          event.preventDefault();
+          const code = String(new FormData(lockForm).get('code') || '').trim();
+          if (code !== GALLERY_EDIT_CODE) {
+            showToast('口令不对');
+            return;
+          }
+          lockForm.reset();
+          setGalleryEditing(true);
+          showToast('可以上传照片了');
+          return;
+        }
+        const commentForm = event.target.closest('#galleryCommentForm');
+        if (commentForm) {
+          event.preventDefault();
+          if (!galleryBoardId) return;
+          const data = new FormData(commentForm);
+          const text = String(data.get('text') || '').trim();
+          if (!text) return;
+          const name = String(data.get('name') || '').trim().slice(0, 24) || '读者';
+          const submit = commentForm.querySelector('[type="submit"]');
+          submit.disabled = true;
+          const boardId = galleryBoardId;
+          try {
+            await changeNote(galleryCommentId(boardId), (note) => {
+              note.comments.push({
+                id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
+                name,
+                text: text.slice(0, 500),
+                time: formatCommentTime(new Date()),
+              });
+              note.comments = note.comments.slice(-80);
+            });
+            engageState = 'ready';
+            showToast('留言已留下');
+            if (galleryBoardId === boardId) renderGalleryComments(boardId);
+          } catch (err) {
+            showToast('没有保存成功，请再试一次');
+            submit.disabled = false;
+          }
+          return;
+        }
         const form = event.target.closest('#galleryUploadForm');
-        if (!form || !galleryBoardId) return;
+        if (!form || !galleryBoardId || !galleryCanEdit()) return;
         event.preventDefault();
         const data = new FormData(form);
         const file = data.get('file');
