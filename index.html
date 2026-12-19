@@ -1796,14 +1796,6 @@
 
     const galleryThumbCache = new Map();
 
-    function galleryShowsLargeImages() {
-      const ua = navigator.userAgent || '';
-      const iPad = /iPad/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 && !/iPhone|iPod/i.test(ua));
-      if (iPad) return true;
-      if (/iPhone|iPod|Android.+Mobile|Windows Phone|webOS|BlackBerry|Opera Mini/i.test(ua)) return false;
-      return window.innerWidth >= 768;
-    }
-
     async function makeGalleryThumb(src) {
       const img = await loadImage(src);
       const max = 720;
@@ -2029,11 +2021,8 @@
       const board = galleryBoardById(galleryBoardId);
       if (!board) return;
       const photos = photosForBoard(board.id);
-      const showLarge = galleryShowsLargeImages();
       const displaySrcs = {};
-      if (!showLarge) {
-        for (const photo of photos) displaySrcs[photo.id] = await galleryThumbSrc(photo);
-      }
+      for (const photo of photos) displaySrcs[photo.id] = await galleryThumbSrc(photo);
       const today = new Date();
       const dateDefault = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
       const uploadForm = `
@@ -2077,26 +2066,15 @@
         ${photos.length
           ? `<div class="masonry-grid">${photos.map((photo) => `
             <figure class="masonry-item bg-white border border-hairline rounded-2xl overflow-hidden">
-              ${showLarge
-                ? `<button type="button" data-gallery-photo="${photo.id}" class="block w-full cursor-zoom-in group text-left">
-                <div class="relative overflow-hidden bg-zinc-100">
-                  <img src="${photo.img}" alt="" loading="lazy" class="w-full h-auto object-contain group-hover:scale-[1.02] transition-transform duration-500">
-                </div>
-                <figcaption class="p-4 pb-3">
-                  <h4 class="font-serif text-sm font-bold text-ink">${escapeHtml(photo.title || '')}</h4>
-                  <p class="text-[11px] text-slateInk mt-1">${escapeHtml(photo.place || photo.city || '')}</p>
-                  <p class="font-mono text-[11px] text-slateInk mt-1">${escapeHtml(formatGalleryDate(photo.date))}</p>
-                </figcaption>
-              </button>`
-                : `<div class="flex items-center gap-3 p-3">
-                <img src="${displaySrcs[photo.id]}" alt="" loading="lazy" class="w-28 h-28 object-cover rounded-xl bg-zinc-100 shrink-0">
-                <button type="button" data-gallery-photo="${photo.id}" class="px-3 py-2 rounded-xl bg-ink text-white text-sm hover:bg-trailOrange transition-colors">查看大图</button>
+              <div class="flex items-center gap-3 p-3">
+                <img src="${displaySrcs[photo.id]}" alt="" loading="lazy" class="w-28 h-28 sm:w-36 sm:h-36 object-cover rounded-xl bg-zinc-100 shrink-0">
+                <button type="button" data-gallery-photo="${photo.id}" class="px-3 py-2 rounded-xl bg-ink text-white text-sm hover:bg-trailOrange transition-colors">看原始大图</button>
               </div>
               <figcaption class="px-4 pb-3">
                 <h4 class="font-serif text-sm font-bold text-ink">${escapeHtml(photo.title || '')}</h4>
                 <p class="text-[11px] text-slateInk mt-1">${escapeHtml(photo.place || photo.city || '')}</p>
                 <p class="font-mono text-[11px] text-slateInk mt-1">${escapeHtml(formatGalleryDate(photo.date))}</p>
-              </figcaption>`}
+              </figcaption>
               <div class="px-4 pb-3" data-gallery-engage="${photo.id}">${galleryPhotoEngageHtml(photo.id)}</div>
               ${galleryCanEdit() && !galleryPhotoIsPublished(photo.id) ? `<div class="px-4 pb-4"><button type="button" data-gallery-delete="${photo.id}" class="text-xs text-slateInk hover:text-trailOrange">删除</button></div>` : ''}
             </figure>
