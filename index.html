@@ -1862,6 +1862,7 @@
                   <p class="font-mono text-[11px] text-slateInk mt-1">${escapeHtml(formatGalleryDate(photo.date))}</p>
                 </figcaption>
               </button>
+              ${galleryCanEdit() ? `<div class="px-4 pb-4"><button type="button" data-gallery-delete="${photo.id}" class="text-xs text-slateInk hover:text-trailOrange">删除</button></div>` : ''}
             </figure>
           `).join('')}</div>`
           : '<div class="bg-white border border-dashed border-hairline rounded-2xl p-10 text-sm text-slateInk">这一栏目还没有作品。</div>'}
@@ -1909,6 +1910,18 @@
         const enter = event.target.closest('[data-gallery-enter]');
         if (enter) {
           galleryBoardId = enter.dataset.galleryEnter;
+          renderGalleryStage();
+          return;
+        }
+        const deleteBtn = event.target.closest('[data-gallery-delete]');
+        if (deleteBtn) {
+          if (!galleryCanEdit() || !galleryBoardId) return;
+          const id = deleteBtn.dataset.galleryDelete;
+          const photo = readGalleryStore().find((item) => item.id === id);
+          const name = photo && photo.title ? photo.title : '这张照片';
+          if (!window.confirm(`删除「${name}」？`)) return;
+          writeGalleryStore(readGalleryStore().filter((item) => item.id !== id));
+          showToast('照片已删除');
           renderGalleryStage();
           return;
         }
