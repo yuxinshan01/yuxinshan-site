@@ -1839,6 +1839,69 @@
       return `gallery-${boardId}`;
     }
 
+    function galleryPhotoEngageId(photoId) {
+      return `gallery-photo-${photoId}`;
+    }
+
+    const GALLERY_PHOTO_REACTIONS = [
+      { id: 'like', icon: '👍', label: '点赞' },
+      { id: 'heart', icon: '❤️', label: '喜欢' },
+    ];
+
+    function galleryPhotoEngageHtml(photoId, popId) {
+      const stats = noteStats(galleryPhotoEngageId(photoId));
+      const views = engageState === 'ready' ? String(stats.views) : engageState === 'error' ? '—' : '…';
+      const buttons = GALLERY_PHOTO_REACTIONS.map((item) => {
+        const on = Boolean(stats.mine[item.id]);
+        return `
+          <button type="button" data-gallery-reaction="${item.id}" data-gallery-photo-id="${photoId}" aria-pressed="${on ? 'true' : 'false'}" class="flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2 transition-all ${on ? 'border-trailOrange bg-orange-50' : 'border-hairline bg-paper hover:border-trailOrange'}">
+            <span class="text-base leading-none ${item.id === popId ? 'reaction-pop' : ''}">${item.icon}</span>
+            <span class="text-xs text-ink">${item.label}</span>
+            <span class="font-mono text-[11px] text-slateInk">${stats.reactions[item.id] || 0}</span>
+          </button>
+        `;
+      }).join('');
+      return `
+        <p class="font-mono text-[11px] text-slateInk">浏览 ${views}</p>
+        <div class="mt-2 grid grid-cols-2 gap-2">${buttons}</div>
+      `;
+    }
+
+    function renderGalleryPhotoEngage(photoId, popId) {
+      if (!photoId) return;
+      const box = document.querySelector(`[data-gallery-engage="${CSS.escape(photoId)}"]`);
+      if (!box) return;
+      box.innerHTML = galleryPhotoEngageHtml(photoId, popId);
+    }
+
+    function renderGalleryPhotoEngages() {
+      document.querySelectorAll('[data-gallery-engage]').forEach((box) => {
+        renderGalleryPhotoEngage(box.dataset.galleryEngage);
+      });
+    }
+
+    async function toggleGalleryPhotoReaction(photoId, reactionId) {
+      const visitor = visitorId();
+      const buttons = document.querySelectorAll(`[data-gallery-photo-id="${CSS.escape(photoId)}"]`);
+      buttons.forEach((button) => {
+        button.disabled = true;
+      });
+      try {
+        await changeNote(galleryPhotoEngageId(photoId), (note) => {
+          const mine = note.voters[visitor] || {};
+          if (mine[reactionId]) delete mine[reactionId];
+          else mine[reactionId] = 1;
+          if (Object.keys(mine).length) note.voters[visitor] = mine;
+          else delete note.voters[visitor];
+        });
+        engageState = 'ready';
+        renderGalleryPhotoEngage(photoId, reactionId);
+      } catch (err) {
+        showToast('没有保存成功，请再试一次');
+        renderGalleryPhotoEngage(photoId);
+      }
+    }
+
     function renderGalleryComments(boardId) {
       const box = document.getElementById('galleryComments');
       if (!box || !boardId) return;
@@ -1943,12 +2006,13 @@
                 <div class="relative overflow-hidden bg-zinc-100">
                   <img src="${photo.img}" alt="" loading="lazy" class="w-full h-auto object-contain group-hover:scale-[1.02] transition-transform duration-500">
                 </div>
-                <figcaption class="p-4">
+                <figcaption class="p-4 pb-3">
                   <h4 class="font-serif text-sm font-bold text-ink">${escapeHtml(photo.title || '')}</h4>
                   <p class="text-[11px] text-slateInk mt-1">${escapeHtml(photo.place || photo.city || '')}</p>
                   <p class="font-mono text-[11px] text-slateInk mt-1">${escapeHtml(formatGalleryDate(photo.date))}</p>
                 </figcaption>
               </button>
+              <div class="px-4 pb-3" data-gallery-engage="${photo.id}">${galleryPhotoEngageHtml(photo.id)}</div>
               ${galleryCanEdit() ? `<div class="px-4 pb-4"><button type="button" data-gallery-delete="${photo.id}" class="text-xs text-slateInk hover:text-trailOrange">删除</button></div>` : ''}
             </figure>
           `).join('')}</div>`
@@ -1960,9 +2024,11 @@
         if (galleryBoardId !== board.id) return;
         engageState = 'ready';
         renderGalleryComments(board.id);
+        renderGalleryPhotoEngages();
       }).catch(() => {
         if (galleryBoardId !== board.id) return;
         renderGalleryComments(board.id);
+        renderGalleryPhotoEngages();
       });
     }
 
@@ -2013,6 +2079,14 @@
           }).catch(() => {
             showToast('没有删掉，请再试一次');
           });
+          return;
+        }
+        const reactBtn = event.target.closest('[data-gallery-reaction]');
+        if (reactBtn) {
+          const photoId = reactBtn.dataset.galleryPhotoId;
+          const reactionId = reactBtn.dataset.galleryReaction;
+          if (!photoId || !reactionId) return;
+          toggleGalleryPhotoReaction(photoId, reactionId);
           return;
         }
         const photoBtn = event.target.closest('[data-gallery-photo]');
@@ -2115,6 +2189,11 @@
       document.getElementById('lightboxLoc').textContent = formatGalleryDate(photo.date);
       document.getElementById('lightboxModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      try {
+        await recordNoteView(galleryPhotoEngageId(photo.id));
+        engageState = 'ready';
+        renderGalleryPhotoEngage(photo.id);
+      } catch (err) {}
     }
 
     function closeLightbox() {
