@@ -169,7 +169,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">01 / PHILOSOPHY</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">哲学研究</h2>
+          <h2 id="philosophyHeading" class="font-serif text-2xl sm:text-3xl font-bold text-ink">哲学研究<span class="ml-1.5 align-baseline font-sans text-sm sm:text-base font-normal tracking-normal text-slateInk">（1 篇学习笔记）</span></h2>
           <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">点开一个子栏目，进入学习笔记。</p>
         </div>
       </div>
@@ -182,7 +182,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">02 / LITERATURE</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">文学世界</h2>
+          <h2 id="literatureHeading" class="font-serif text-2xl sm:text-3xl font-bold text-ink">文学世界<span class="ml-1.5 align-baseline font-sans text-sm sm:text-base font-normal tracking-normal text-slateInk">（1 篇文学随笔）</span></h2>
           <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">点开一个子栏目，进入文学随笔。</p>
         </div>
       </div>
@@ -969,10 +969,31 @@
       return note.date || (note.city ? `写于${note.city}` : '');
     }
 
+    function readingNodePieceCount(node) {
+      if (node.children) {
+        return node.children.reduce((sum, child) => sum + readingNodePieceCount(child), 0);
+      }
+      return (node.notes || []).length;
+    }
+
+    function readingSectionPieceCount(section) {
+      return (section.boards || []).reduce((sum, board) => sum + readingNodePieceCount(board), 0);
+    }
+
+    function updateReadingSectionHeading(section) {
+      const heading = document.getElementById(`${section.key}Heading`);
+      if (!heading) return;
+      const pieceName = section.pieceName || '阅读笔记';
+      const count = document.createElement('span');
+      count.className = 'ml-1.5 align-baseline font-sans text-sm sm:text-base font-normal tracking-normal text-slateInk';
+      count.textContent = `（${readingSectionPieceCount(section)} 篇${pieceName}）`;
+      heading.replaceChildren(document.createTextNode(section.label), count);
+    }
+
     function readingBoardCard(node, pieceName) {
       const detail = node.children
         ? node.children.map((child) => child.title).join(' · ')
-        : `${(node.notes || []).length} 篇${pieceName}`;
+        : `${readingNodePieceCount(node)} 篇${pieceName}`;
       return `
         <button type="button" data-lit-enter="${node.id}" class="text-left bg-white border border-hairline rounded-2xl p-6 sm:p-8 hover:border-trailOrange transition-colors group">
           <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink group-hover:text-trailOrange">${node.title}</h3>
@@ -983,6 +1004,7 @@
     }
 
     function renderReadingSection(section) {
+      updateReadingSectionHeading(section);
       const stage = document.getElementById(section.stageId);
       if (!stage) return;
       const pieceName = section.pieceName || '阅读笔记';
