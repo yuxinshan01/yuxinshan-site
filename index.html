@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>如是见闻 如实记录 · Steven is thinking</title>
+  <title>于新山看世界 · Steven is thinking</title>
 
   <!-- 引入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -117,7 +117,7 @@
           <!-- 左侧：站点标识 -->
           <a href="#philosophy" class="flex items-baseline gap-2 sm:gap-2.5 shrink-0 group">
             <span class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#4BA3E3] whitespace-nowrap" style="line-height: 1.45">
-              如是见闻 如实记录
+              于新山看世界
             </span>
             <span class="text-xs sm:text-sm leading-normal text-slateInk whitespace-nowrap">（网站测试期）</span>
           </a>
@@ -280,7 +280,7 @@
   <footer class="border-t border-hairline bg-white py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateInk">
       <div class="flex items-center gap-3">
-        <span class="font-serif font-bold text-[#4BA3E3] text-sm">如是见闻 如实记录</span>
+        <span class="font-serif font-bold text-[#4BA3E3] text-sm">于新山看世界</span>
         <span class="font-mono">© 2026 Steven is thinking</span>
       </div>
       <p class="font-mono">BUILT WITH AI · MAINTAINED LOCALLY IN MARKDOWN</p>
@@ -1209,7 +1209,7 @@
       const modal = document.getElementById('articleModal');
       modal.dataset.kind = 'note';
       modal.dataset.noteId = note.id;
-      document.title = `${note.title} · 如是见闻 如实记录`;
+      document.title = `${note.title} · 于新山看世界`;
       const located = findNoteById(note.id);
       const written = located && located.sectionKey === 'literature' ? literatureWrittenLine(note) : '';
       document.getElementById('modalArticleTag').textContent = `${board.title}${note.date ? ` · ${note.date}` : ''}`;
