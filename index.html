@@ -1671,6 +1671,8 @@
 
     let galleryPhotos = [];
     let galleryPhotosReady = null;
+    let publishedGalleryPhotos = [];
+    let publishedGalleryReady = null;
 
     function readLegacyGallery() {
       try {
@@ -1770,10 +1772,37 @@
       try { localStorage.removeItem(GALLERY_KEY); } catch (err) {}
     }
 
+    function loadPublishedGalleryPhotos() {
+      if (!publishedGalleryReady) {
+        publishedGalleryReady = fetch('gallery-photos.json', { cache: 'no-store' })
+          .then((res) => (res.ok ? res.json() : []))
+          .then((rows) => {
+            publishedGalleryPhotos = Array.isArray(rows)
+              ? rows.filter((photo) => photo && photo.id && photo.img && photo.boardId)
+              : [];
+            return publishedGalleryPhotos;
+          })
+          .catch(() => {
+            publishedGalleryPhotos = [];
+            return publishedGalleryPhotos;
+          });
+      }
+      return publishedGalleryReady;
+    }
+
+    function galleryPhotoIsPublished(id) {
+      return publishedGalleryPhotos.some((photo) => photo.id === id);
+    }
+
     function photosForBoard(boardId) {
-      return readGalleryStore()
-        .filter((photo) => photo && photo.boardId === boardId && photo.img)
-        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.id || '').localeCompare(String(a.id || '')));
+      const seen = new Set();
+      const merged = [];
+      readGalleryStore().concat(publishedGalleryPhotos).forEach((photo) => {
+        if (!photo || photo.boardId !== boardId || !photo.img || seen.has(photo.id)) return;
+        seen.add(photo.id);
+        merged.push(photo);
+      });
+      return merged.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.id || '').localeCompare(String(a.id || '')));
     }
 
     function formatGalleryDate(value) {
@@ -1945,7 +1974,7 @@
     async function renderGalleryStage() {
       const stage = document.getElementById('galleryStage');
       if (!stage) return;
-      await loadGalleryPhotos();
+      await Promise.all([loadGalleryPhotos(), loadPublishedGalleryPhotos()]);
       if (!galleryBoardId) {
         const counts = galleryBoards.map((board) => ({
           board,
@@ -2021,7 +2050,7 @@
                 </figcaption>
               </button>
               <div class="px-4 pb-3" data-gallery-engage="${photo.id}">${galleryPhotoEngageHtml(photo.id)}</div>
-              ${galleryCanEdit() ? `<div class="px-4 pb-4"><button type="button" data-gallery-delete="${photo.id}" class="text-xs text-slateInk hover:text-trailOrange">删除</button></div>` : ''}
+              ${galleryCanEdit() && !galleryPhotoIsPublished(photo.id) ? `<div class="px-4 pb-4"><button type="button" data-gallery-delete="${photo.id}" class="text-xs text-slateInk hover:text-trailOrange">删除</button></div>` : ''}
             </figure>
           `).join('')}</div>`
           : '<div class="bg-white border border-dashed border-hairline rounded-2xl p-10 text-sm text-slateInk">这一栏目还没有作品。</div>'}
@@ -2183,7 +2212,7 @@
 
     async function openGalleryLightbox(photoId) {
       if (!galleryBoardId) return;
-      await loadGalleryPhotos();
+      await Promise.all([loadGalleryPhotos(), loadPublishedGalleryPhotos()]);
       lightboxPhotos = photosForBoard(galleryBoardId);
       const idx = lightboxPhotos.findIndex((photo) => photo.id === photoId);
       if (idx < 0) return;
