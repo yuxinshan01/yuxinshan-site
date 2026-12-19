@@ -1661,7 +1661,10 @@
       return galleryBoards.find((board) => board.id === id) || null;
     }
 
-    function readGalleryStore() {
+    let galleryPhotos = [];
+    let galleryPhotosReady = null;
+
+    function readLegacyGallery() {
       try {
         const raw = localStorage.getItem(GALLERY_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
@@ -1671,8 +1674,92 @@
       }
     }
 
-    function writeGalleryStore(items) {
-      localStorage.setItem(GALLERY_KEY, JSON.stringify(items));
+    function openGalleryDb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('idb'));
+          return;
+        }
+        const req = indexedDB.open('yxs-gallery', 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos', { keyPath: 'id' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error('idb'));
+      });
+    }
+
+    function idbRequest(request) {
+      return new Promise((resolve, reject) => {
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('idb'));
+      });
+    }
+
+    function idbDone(tx) {
+      return new Promise((resolve, reject) => {
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error || new Error('idb'));
+        tx.onabort = () => reject(tx.error || new Error('idb'));
+      });
+    }
+
+    async function readGalleryDb() {
+      const db = await openGalleryDb();
+      try {
+        const tx = db.transaction('photos', 'readonly');
+        const rows = await idbRequest(tx.objectStore('photos').getAll());
+        return Array.isArray(rows) ? rows : [];
+      } finally {
+        db.close();
+      }
+    }
+
+    async function writeGalleryDb(items) {
+      const db = await openGalleryDb();
+      try {
+        const tx = db.transaction('photos', 'readwrite');
+        const store = tx.objectStore('photos');
+        store.clear();
+        items.forEach((item) => store.put(item));
+        await idbDone(tx);
+      } finally {
+        db.close();
+      }
+    }
+
+    function loadGalleryPhotos() {
+      if (!galleryPhotosReady) {
+        galleryPhotosReady = (async () => {
+          const legacy = readLegacyGallery();
+          try {
+            let stored = await readGalleryDb();
+            if (!stored.length && legacy.length) {
+              await writeGalleryDb(legacy);
+              stored = legacy;
+            }
+            galleryPhotos = stored;
+            if (legacy.length) {
+              try { localStorage.removeItem(GALLERY_KEY); } catch (err) {}
+            }
+          } catch (err) {
+            galleryPhotos = legacy;
+          }
+          return galleryPhotos;
+        })();
+      }
+      return galleryPhotosReady;
+    }
+
+    function readGalleryStore() {
+      return galleryPhotos;
+    }
+
+    async function writeGalleryStore(items) {
+      galleryPhotos = items;
+      await writeGalleryDb(items);
+      try { localStorage.removeItem(GALLERY_KEY); } catch (err) {}
     }
 
     function photosForBoard(boardId) {
@@ -1706,27 +1793,26 @@
       });
     }
 
+    function isGalleryImage(file) {
+      if (!file) return false;
+      if (file.type && file.type.startsWith('image/')) return true;
+      return /\.(jpe?g|png|gif|webp|heic|heif)$/i.test(file.name || '');
+    }
+
+    const GALLERY_MAX_BYTES = 10 * 1024 * 1024;
+
     async function prepareGalleryImage(file) {
-      if (!file || !file.type.startsWith('image/')) throw new Error('type');
-      const maxBytes = 4 * 1024 * 1024;
-      let dataUrl = await readFileDataUrl(file);
-      if (file.size <= maxBytes && dataUrl.length <= maxBytes * 1.4) return dataUrl;
-      const img = await loadImage(dataUrl);
-      const maxEdge = 4096;
-      let { width, height } = img;
-      const scale = Math.min(1, maxEdge / Math.max(width, height));
-      width = Math.max(1, Math.round(width * scale));
-      height = Math.max(1, Math.round(height * scale));
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, width, height);
-      const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-      const quality = mime === 'image/jpeg' ? 0.88 : undefined;
-      dataUrl = canvas.toDataURL(mime, quality);
-      if (dataUrl.length > maxBytes * 1.4) throw new Error('size');
-      return dataUrl;
+      if (!isGalleryImage(file)) throw new Error('type');
+      if (file.size > GALLERY_MAX_BYTES) throw new Error('size');
+      return readFileDataUrl(file);
+    }
+
+    async function galleryHasRoom(dataUrl) {
+      if (!navigator.storage || !navigator.storage.estimate) return true;
+      const estimate = await navigator.storage.estimate();
+      if (!estimate || !estimate.quota) return true;
+      const used = estimate.usage || 0;
+      return estimate.quota - used > dataUrl.length + 1024 * 1024;
     }
 
     function galleryCanEdit() {
@@ -1785,9 +1871,10 @@
       `;
     }
 
-    function renderGalleryStage() {
+    async function renderGalleryStage() {
       const stage = document.getElementById('galleryStage');
       if (!stage) return;
+      await loadGalleryPhotos();
       if (!galleryBoardId) {
         const counts = galleryBoards.map((board) => ({
           board,
@@ -1813,7 +1900,7 @@
       const dateDefault = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
       const uploadForm = `
         <form id="galleryUploadForm" class="mb-3 bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-4">
-          <p class="text-xs text-slateInk">上传高清照片。单张建议不超过 4MB，过大时会自动压缩，仍尽量保留清晰度。</p>
+          <p class="text-xs text-slateInk">上传高清照片。单张不超过 10MB。</p>
           <label class="block text-xs text-slateInk">
             作品名字
             <input name="title" type="text" required maxlength="40" placeholder="给这张照片起个名字" class="mt-1.5 w-full px-3 py-2 rounded-xl bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-trailOrange">
@@ -1920,9 +2007,12 @@
           const photo = readGalleryStore().find((item) => item.id === id);
           const name = photo && photo.title ? photo.title : '这张照片';
           if (!window.confirm(`删除「${name}」？`)) return;
-          writeGalleryStore(readGalleryStore().filter((item) => item.id !== id));
-          showToast('照片已删除');
-          renderGalleryStage();
+          writeGalleryStore(readGalleryStore().filter((item) => item.id !== id)).then(() => {
+            showToast('照片已删除');
+            renderGalleryStage();
+          }).catch(() => {
+            showToast('没有删掉，请再试一次');
+          });
           return;
         }
         const photoBtn = event.target.closest('[data-gallery-photo]');
@@ -1986,6 +2076,7 @@
         submit.disabled = true;
         try {
           const img = await prepareGalleryImage(file);
+          if (!(await galleryHasRoom(img))) throw new Error('space');
           const all = readGalleryStore();
           all.unshift({
             id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
@@ -1996,19 +2087,21 @@
             city: place.slice(0, 40),
             img,
           });
-          writeGalleryStore(all);
+          await writeGalleryStore(all);
           showToast('照片已上传');
           renderGalleryStage();
         } catch (err) {
-          showToast(err && err.message === 'size' ? '图片太大，请换一张较小的照片' : '上传没有成功，请再试一次');
+          const quota = err && (err.name === 'QuotaExceededError' || err.code === 22);
+          showToast(err && err.message === 'size' ? '单张照片不能超过 10MB' : (quota || (err && err.message === 'space')) ? '这台浏览器剩下的空间不够存这张照片' : '上传没有成功，请再试一次');
           submit.disabled = false;
         }
       });
       renderGalleryStage();
     }
 
-    function openGalleryLightbox(photoId) {
+    async function openGalleryLightbox(photoId) {
       if (!galleryBoardId) return;
+      await loadGalleryPhotos();
       lightboxPhotos = photosForBoard(galleryBoardId);
       const idx = lightboxPhotos.findIndex((photo) => photo.id === photoId);
       if (idx < 0) return;
