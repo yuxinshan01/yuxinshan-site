@@ -203,7 +203,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">03 / PHOTO WORKS</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">光影快门</h2>
+          <h2 id="galleryHeading" class="font-serif text-2xl sm:text-3xl font-bold text-ink">光影快门<span class="ml-1.5 align-baseline font-sans text-sm sm:text-base font-normal tracking-normal text-slateInk">（7 张作品）</span></h2>
           <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">点开一个子栏目，看照片，也可以留言。</p>
         </div>
       </div>
@@ -980,14 +980,18 @@
       return (section.boards || []).reduce((sum, board) => sum + readingNodePieceCount(board), 0);
     }
 
-    function updateReadingSectionHeading(section) {
-      const heading = document.getElementById(`${section.key}Heading`);
+    function setSectionHeadingCount(headingId, label, countText) {
+      const heading = document.getElementById(headingId);
       if (!heading) return;
-      const pieceName = section.pieceName || '阅读笔记';
       const count = document.createElement('span');
       count.className = 'ml-1.5 align-baseline font-sans text-sm sm:text-base font-normal tracking-normal text-slateInk';
-      count.textContent = `（${readingSectionPieceCount(section)} 篇${pieceName}）`;
-      heading.replaceChildren(document.createTextNode(section.label), count);
+      count.textContent = countText;
+      heading.replaceChildren(document.createTextNode(label), count);
+    }
+
+    function updateReadingSectionHeading(section) {
+      const pieceName = section.pieceName || '阅读笔记';
+      setSectionHeadingCount(`${section.key}Heading`, section.label, `（${readingSectionPieceCount(section)} 篇${pieceName}）`);
     }
 
     function readingBoardCard(node, pieceName) {
@@ -2018,10 +2022,19 @@
       `;
     }
 
+    function gallerySectionPhotoCount() {
+      return galleryBoards.reduce((sum, board) => sum + photosForBoard(board.id).length, 0);
+    }
+
+    function updateGallerySectionHeading() {
+      setSectionHeadingCount('galleryHeading', '光影快门', `（${gallerySectionPhotoCount()} 张作品）`);
+    }
+
     async function renderGalleryStage() {
       const stage = document.getElementById('galleryStage');
       if (!stage) return;
       await Promise.all([loadGalleryPhotos(), loadPublishedGalleryPhotos()]);
+      updateGallerySectionHeading();
       if (!galleryBoardId) {
         const counts = galleryBoards.map((board) => ({
           board,
