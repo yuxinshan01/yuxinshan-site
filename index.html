@@ -236,10 +236,25 @@
             一句话
             <input id="productSummary" type="text" required placeholder="它解决什么问题" class="mt-1.5 w-full px-3 py-2 rounded-xl bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-trailOrange" />
           </label>
-          <label class="block text-xs text-slateInk mb-3">
-            补充说明
-            <textarea id="productDetail" rows="4" placeholder="可以写给谁用、现在做到哪一步" class="mt-1.5 w-full px-3 py-2 rounded-xl bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-trailOrange resize-none"></textarea>
-          </label>
+          <div class="mb-3">
+            <p class="text-xs text-slateInk">产品高清图</p>
+            <p class="text-[11px] text-slateInk mt-1">请上传三张产品高清图。</p>
+            <div class="mt-2 space-y-2">
+              <label class="block text-xs text-slateInk">
+                第一张
+                <input id="productImage1" type="file" accept="image/*" required class="mt-1.5 block w-full text-xs text-slateInk file:mr-3 file:rounded-lg file:border-0 file:bg-ink file:px-3 file:py-1.5 file:text-xs file:text-white" />
+              </label>
+              <label class="block text-xs text-slateInk">
+                第二张
+                <input id="productImage2" type="file" accept="image/*" required class="mt-1.5 block w-full text-xs text-slateInk file:mr-3 file:rounded-lg file:border-0 file:bg-ink file:px-3 file:py-1.5 file:text-xs file:text-white" />
+              </label>
+              <label class="block text-xs text-slateInk">
+                第三张
+                <input id="productImage3" type="file" accept="image/*" required class="mt-1.5 block w-full text-xs text-slateInk file:mr-3 file:rounded-lg file:border-0 file:bg-ink file:px-3 file:py-1.5 file:text-xs file:text-white" />
+              </label>
+            </div>
+            <div id="productImagePreviews" class="mt-3 grid grid-cols-3 gap-2"></div>
+          </div>
           <label class="block text-xs text-slateInk mb-4">
             链接（可选）
             <input id="productLink" type="url" placeholder="https://" class="mt-1.5 w-full px-3 py-2 rounded-xl bg-paper border border-hairline text-sm font-mono text-ink focus:outline-none focus:border-trailOrange" />
@@ -1886,34 +1901,155 @@
       });
     }
 
-    function renderProducts() {
+    const PRODUCT_IMAGE_DB = 'yxs-product-images';
+    const PRODUCT_IMAGE_STORE = 'images';
+    const PRODUCT_IMAGE_MAX_BYTES = 25 * 1024 * 1024;
+    let productImageUrls = [];
+
+    function openProductImageDb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('no-idb'));
+          return;
+        }
+        const req = indexedDB.open(PRODUCT_IMAGE_DB, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(PRODUCT_IMAGE_STORE)) {
+            db.createObjectStore(PRODUCT_IMAGE_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function productImageId(productId, index) {
+      return `${productId}-${index}`;
+    }
+
+    async function saveProductImages(productId, files) {
+      const db = await openProductImageDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(PRODUCT_IMAGE_STORE, 'readwrite');
+        const store = tx.objectStore(PRODUCT_IMAGE_STORE);
+        files.forEach((file, index) => {
+          store.put({
+            id: productImageId(productId, index),
+            productId,
+            index,
+            blob: file,
+            type: file.type,
+            name: file.name,
+          });
+        });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+    }
+
+    async function loadProductImages(productId) {
+      const db = await openProductImageDb();
+      const records = await new Promise((resolve, reject) => {
+        const tx = db.transaction(PRODUCT_IMAGE_STORE, 'readonly');
+        const req = tx.objectStore(PRODUCT_IMAGE_STORE).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+      db.close();
+      return records
+        .filter((item) => item.productId === productId)
+        .sort((a, b) => a.index - b.index);
+    }
+
+    async function deleteProductImages(productId) {
+      const db = await openProductImageDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(PRODUCT_IMAGE_STORE, 'readwrite');
+        const store = tx.objectStore(PRODUCT_IMAGE_STORE);
+        [0, 1, 2].forEach((index) => store.delete(productImageId(productId, index)));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+    }
+
+    function readProductImageFiles() {
+      return [1, 2, 3].map((index) => {
+        const input = document.getElementById(`productImage${index}`);
+        return input && input.files ? input.files[0] : null;
+      });
+    }
+
+    function validateProductImages(files) {
+      if (files.some((file) => !file)) throw new Error('missing');
+      files.forEach((file) => {
+        if (!file.type.startsWith('image/')) throw new Error('type');
+        if (file.size > PRODUCT_IMAGE_MAX_BYTES) throw new Error('size');
+      });
+    }
+
+    function renderProductImagePreviews() {
+      const box = document.getElementById('productImagePreviews');
+      if (!box) return;
+      const files = readProductImageFiles();
+      box.innerHTML = files.map((file, index) => {
+        if (!file) return '';
+        const url = URL.createObjectURL(file);
+        return `<img src="${url}" alt="产品高清图预览 ${index + 1}" class="w-full h-16 object-cover rounded-lg border border-hairline bg-paper" />`;
+      }).join('');
+    }
+
+    function clearProductImageUrls() {
+      productImageUrls.forEach((url) => URL.revokeObjectURL(url));
+      productImageUrls = [];
+    }
+
+    async function renderProducts() {
       const list = document.getElementById('productList');
       if (!list) return;
       const products = readStore(PRODUCT_KEY);
+      clearProductImageUrls();
       if (products.length === 0) {
         list.innerHTML = '<div class="sm:col-span-2 bg-white border border-dashed border-hairline rounded-2xl p-10 text-sm text-slateInk">还没有产品。在左边写下第一款。</div>';
         return;
       }
-      list.innerHTML = products.map((product) => {
+      const cards = [];
+      for (const product of products) {
         const link = /^https?:\/\//i.test(product.link || '')
           ? `<a href="${escapeHtml(product.link)}" target="_blank" rel="noopener" class="inline-flex mt-4 text-xs font-medium text-ink hover:text-trailOrange">打开链接</a>`
           : '';
-        return `
+        let imagesHtml = '';
+        try {
+          const images = await loadProductImages(product.id);
+          if (images.length) {
+            imagesHtml = `<div class="mt-4 grid grid-cols-1 gap-3">${images.map((image, index) => {
+              const url = URL.createObjectURL(image.blob);
+              productImageUrls.push(url);
+              return `<img src="${url}" alt="${escapeHtml(product.name)} 产品高清图 ${index + 1}" class="w-full h-auto rounded-xl border border-hairline bg-paper" />`;
+            }).join('')}</div>`;
+          }
+        } catch (err) {}
+        cards.push(`
           <article class="bg-white border border-hairline rounded-2xl p-5 sm:p-6 flex flex-col">
             <div class="flex items-start justify-between gap-3">
               <h3 class="font-serif text-xl font-bold text-ink">${escapeHtml(product.name)}</h3>
               <button type="button" onclick="removeProduct('${product.id}')" class="text-[11px] font-mono text-slateInk hover:text-trailOrange shrink-0">移除</button>
             </div>
             <p class="text-sm text-ink mt-3 leading-relaxed">${escapeHtml(product.summary)}</p>
+            ${imagesHtml}
             ${product.detail ? `<p class="text-sm text-slateInk mt-3 leading-relaxed">${escapeHtml(product.detail)}</p>` : ''}
             ${link}
           </article>
-        `;
-      }).join('');
+        `);
+      }
+      list.innerHTML = cards.join('');
     }
 
-    function removeProduct(id) {
+    async function removeProduct(id) {
       writeStore(PRODUCT_KEY, readStore(PRODUCT_KEY).filter((item) => item.id !== id));
+      try { await deleteProductImages(id); } catch (err) {}
       renderProducts();
       showToast('产品已移除');
     }
@@ -1921,19 +2057,40 @@
     function bindProductForm() {
       const form = document.getElementById('productForm');
       if (!form) return;
-      form.addEventListener('submit', (e) => {
+      [1, 2, 3].forEach((index) => {
+        const input = document.getElementById(`productImage${index}`);
+        if (input) input.addEventListener('change', renderProductImagePreviews);
+      });
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('productName').value.trim();
         const summary = document.getElementById('productSummary').value.trim();
-        const detail = document.getElementById('productDetail').value.trim();
         const link = document.getElementById('productLink').value.trim();
         if (!name || !summary) return;
-        const products = readStore(PRODUCT_KEY);
-        products.unshift({ id: `product-${Date.now()}`, name, summary, detail, link });
-        writeStore(PRODUCT_KEY, products);
-        form.reset();
-        renderProducts();
-        showToast('产品已发布');
+        const files = readProductImageFiles();
+        try {
+          validateProductImages(files);
+        } catch (err) {
+          showToast(err && err.message === 'size' ? '单张产品图不能超过 25MB' : '请上传三张产品高清图');
+          return;
+        }
+        const submit = form.querySelector('button[type="submit"]');
+        if (submit) submit.disabled = true;
+        const id = `product-${Date.now()}`;
+        try {
+          await saveProductImages(id, files);
+          const products = readStore(PRODUCT_KEY);
+          products.unshift({ id, name, summary, link, imageCount: 3 });
+          writeStore(PRODUCT_KEY, products);
+          form.reset();
+          renderProductImagePreviews();
+          await renderProducts();
+          showToast('产品已发布');
+        } catch (err) {
+          try { await deleteProductImages(id); } catch (cleanErr) {}
+          showToast('产品图没有保存成功，请再试一次');
+        }
+        if (submit) submit.disabled = false;
       });
     }
 
@@ -1969,7 +2126,7 @@
         (t) => t.title.toLowerCase().includes(q) || t.location.toLowerCase().includes(q) || (t.kind || '').toLowerCase().includes(q)
       );
       const matchedProducts = readStore(PRODUCT_KEY).filter(
-        (p) => p.name.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || (p.detail || '').toLowerCase().includes(q)
+        (p) => p.name.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q)
       );
 
       if (!query) {
