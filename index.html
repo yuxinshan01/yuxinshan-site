@@ -863,10 +863,98 @@
         key: 'martial',
         stageId: 'martialStage',
         label: '武学世界',
-        pieceName: '',
+        pieceName: '随笔',
         path: [],
         boards: [
-          { id: 'taijiquan', title: '太极拳', notes: [] },
+          {
+            id: 'taijiquan',
+            title: '太极拳',
+            notes: [
+              {
+                id: 'taiji-zhengjin',
+                title: '肌肉没有被取消：太极拳“整劲”的解剖学解释（261228）',
+                excerpt: '在太极与站桩的语境里，“不练肌肉、力从筋骨来”是一句被反复引用的话。',
+                content: [
+                  { type: 'subtitle', text: '从骨骼、筋膜与肌肉的分工，看传统说法里哪些站得住' },
+                  '在太极与站桩的语境里，“不练肌肉、力从筋骨来”是一句被反复引用的话。它有可以翻译成解剖学与力学的内容，也有被明显夸大的部分。本文把这句话拆成三个分别可检验的问题：肌肉到底起什么作用，肌肉与骨筋膜是什么关系，所谓“整劲”在物理上指的是什么。',
+                  { type: 'strong', text: '一、先拆一句口号：不练的到底是什么' },
+                  '“不主张练肌肉”针对的是四件很具体的事：孤立肌群的最大力量、以围度为目标、局部肌肉主动收缩主导整个动作，以及对抗性的持续绷紧。最后一类，传统上叫“拙力”或“僵力”。这四点之外，太极拳从来没有主张肌肉可以缺席。',
+                  '有一组肌电数据可以说明这种用力的特征。研究者在太极拳练习中记录全身大肌群的表面肌电，发现在绝大多数时间里肌肉的激活水平相当低，上肢低于最大随意收缩 10% 的时间占比可达 90% 以上；而当受试高手进入对抗防守状态时，峰值肌电可以达到最大随意收缩的 4 倍以上[1]。',
+                  '由此看，“松而不懈”的实际含义是低基线张力加高瞬时输出，低张力本身并不等于松。站桩也是如此：对比自然站立，站桩状态下竖脊肌、多裂肌、腹横肌等核心肌群的肌电负荷显著增加[2]，练的是肌肉的等长支撑耐力与低水平持续激活能力，而这恰恰是多数人最缺的一项肌肉能力。',
+                  '所以有一个很实用的判断标准：如果练完一套拳或一站桩，感觉是软塌、站不直、走路发飘，那不是练成了松，是练成了懈。真正的松必须建立在足够的等长支撑能力之上，这也是桩功被称为地基的原因。',
+                  { type: 'strong', text: '二、三种组织各干什么' },
+                  '把身体看作一串力学部件：肌肉是发动机，筋膜是传动轴与分配网，骨是承重的框架。三者缺一，力都出不去。表 1 是它们的分工。',
+                  { type: 'strong', text: '表 1　肌肉、骨筋膜与骨的分工' },
+                  {
+                    type: 'table',
+                    headers: ['组织', '力学角色', '具体职能'],
+                    rows: [
+                      ['肌肉', '唯一的主动收缩元件', '产生力；调节所在节段的刚度；通过肌梭提供位置与张力信息'],
+                      ['肌腱、筋膜、骨膜', '传动与分配网络', '串联传递张力；侧向分配到邻近结构；储存并回放弹性势能；提供本体感觉'],
+                      ['骨', '抗压构件与杠杆', '承受压缩载荷；提供力臂；把地面反作用力向上传递'],
+                    ],
+                  },
+                  '其中一个常被忽略的量化事实是：筋膜作为连接肌肉、肌腱和骨的连续结构，构成一个张力支持系统，约储存肌肉总输出力的 20%[3]。这个数字说明的是储存与分配，并不说明它能主动产生力。',
+                  { type: 'img', src: 'images/taiji-force-chain.png?v=1', alt: '图 1 力的链条：肌肉、肌腱筋膜、骨关节、末端输出，以及地面反作用力回传' },
+                  '图 1　力的链条不是单向的，它是闭合的',
+                  '图 1 里容易被忽略的是下方那条回路：力并不在“手打出去”之后就结束，地面反作用力会沿同一条链回传，成为下一次发力的支点。传统所说的“其根在脚，发于腿，主宰于腰，形于手指”，讲的正是这条链的方向。',
+                  { type: 'strong', text: '三、肌肉和骨筋膜，是什么关系' },
+                  '有四层关系，从解剖结构到感觉反馈依次是：连续、传递、张拉、反馈。',
+                  { type: 'strong', text: '（一）解剖上是连续的，不是拼装的' },
+                  '肌纤维、肌内膜、肌束膜、肌外膜、腱、骨膜、骨，构成一条不间断的结缔组织连续体。正因为这条连续体存在，学界已经放弃了“肌肉是彼此独立的执行器”这一经典图景：肌肉之间可以通过筋膜传递力，甚至可以跨越肢体节段，例如小腿与躯干之间[4]。',
+                  { type: 'strong', text: '（二）力学上以串联传递为主，侧向传递为辅' },
+                  '除“肌肉—腱—骨”这条主路之外，还存在肌外膜路径，即肌肉侧面通过筋膜把力传给邻近肌肉或非肌肉结构。但它在完整、生理条件下的作用较小，只有在实验性的超生理条件下才显得突出[5]。所以“筋膜像一张网把力传遍全身”这个方向是对的，把侧向传导当成主要通路就夸大了。',
+                  { type: 'strong', text: '（三）整体结构上是“张拉整体”' },
+                  '骨是没有刚性互连的压杆，靠一层连续的黏弹性张力元件（肌肉、腱、筋膜）以预张力固定在一起；即使在静息状态，也存在持续的弹性张力使身体得以保持直立[6]。站桩在力学上做的事，就是调整这个预张力：既不能松到塌，也不能紧到僵。',
+                  { type: 'img', src: 'images/taiji-pretension.png?v=1', alt: '图 2 同一副骨架的三种预张力状态：塌、僵、松' },
+                  '图 2　同一副骨架的三种预张力状态',
+                  '三张图里的压杆完全相同，差别只在拉索的张力。太极与桩功要的是第三种状态：拉索保持低而均匀的张力，让骨在受压，而不是被韧带硬拽。中间那种常被误认成“有功夫”，其实是全身持续的共收缩，耗能高、反应慢。',
+                  { type: 'strong', text: '（四）感觉上，肌肉是“听劲”的前端传感器' },
+                  '太极拳的“听劲”，在学术研究中被界定为对“劲”的感知与控制能力，目的是探求对方的重心与动作路线；触听为主、视听为辅，“粘连黏随”是核心技法，“不丢不顶”是必要条件[7]。它的生理基础是肌梭、高尔基腱器官与筋膜机械感受器共同构成的张力分辨率。在这件事上，肌肉的角色是探头，不是榔头。',
+                  { type: 'strong', text: '四、整劲的三种物理含义' },
+                  '链条闭合，减少泄漏。 地面反作用力经由足、腿、腰传到手，中途的关节晃动与多余共收缩都是能量泄漏点。整劲是让这条链尽量不漏，而不是让每一块肌肉都用力。',
+                  '时序：近端先动，远端后到。 优秀推手者发劲时，下肢与腰腹肌群先放电、力由下往上传递；初学者则是上肢、躯干、下肢同时放电，且以上肢为主[8]。这就是“主宰于腰”的实验版本。',
+                  '刚度：只在需要的地方变硬。 把接触瞬间的那一段“软管”变成“硬管”，其余部分保持松弛。长期练太极者在双任务行走时，下肢拮抗肌的共收缩指数显著低于同龄未练者，步态反而更快[9]；16 周太极干预后，坐立转换中股直肌等肌肉的肌电振幅下降，被解释为神经肌肉效率提高[10]。',
+                  { type: 'img', src: 'images/taiji-timing.png?v=1', alt: '图 3 同一个发劲动作，初学者与高水平练习者的两种放电顺序' },
+                  '图 3　同一个发劲动作，两种放电顺序',
+                  '同样的动作，差别不在力气大小，而在三段启动的时间差。“手快”是结果，“腿先动”才是原因。',
+                  '这一条最关键：高手并非绷得更紧，而是该紧的地方紧、别处更松，所以总耗能更低。如果“整劲”等于全身持续绷紧，共收缩指数应该更高，而实测结果正好相反。这也是“整劲”可以被科学检验，而不必只靠师承与信仰的地方。',
+                  { type: 'strong', text: '五、传统说法里，哪些站得住' },
+                  '把常见的几种表述逐条对照现代研究，结论的分布并不均匀，见表 2。',
+                  { type: 'strong', text: '表 2　传统表述与现代研究的对照' },
+                  {
+                    type: 'table',
+                    headers: ['传统表述', '现代对应', '判断'],
+                    rows: [
+                      ['力由骨与筋膜整体形成', '力沿骨与筋膜网络分布与传递，肌肉调节张力', '方向上成立；但不能理解为骨与筋膜能主动产能'],
+                      ['不练拙力、僵力', '避免过度共收缩与无谓的持续绷紧', '成立，且有肌电证据'],
+                      ['骨肉分离、骨架支撑', '骨性支撑加适度预张力，减少韧带被动受力', '成立'],
+                      ['筋膜传导全身之力', '肌外膜与肌筋膜链的侧向传导', '存在但被夸大，生理条件下作用有限'],
+                      ['筋膜释放、筋膜链治病', '目前多为理论模型', '不宜当作确证机制'],
+                    ],
+                  },
+                  '最需要纠正的一个误解，是把“不练肌肉”当成“不用肌肉”，于是练出一身低张力、无支撑的软塌。那不是松，是懈。真正的松是有支撑的放松：肌肉安静地待在它该在的位置上，随时能在一瞬间全开。',
+                  { type: 'strong', text: '六、所以到底该练什么' },
+                  '按前面的机制，训练内容可以分成两组。',
+                  '该练的：等长支撑耐力（桩功，尤其单腿与不对称桩）；慢速离心控制，即缓缓下落、缓缓转换重心；张力控制，拉到极限仍能保持放松、不锁死关节；发力时序，弹抖、抖大杆、在慢练中找“腿先动”；本体感觉分辨率，闭眼单脚、推手与听劲对练。',
+                  '不该成为主体的：以孤立器械的最大力量与围度为目标；追求泵感与单块肌肉的灼烧感；长时间高共收缩的“绷住”式站桩；把套路当有氧、只求遍数不求质量；用“不练肌肉”当借口，回避一切力量基础。',
+                  '归纳成一句话：肌肉要会安静，也要会瞬间全开；筋膜要有预张力，骨要对齐承压。三件事合起来才叫整劲——肌肉并没有被取消，只是从主角变成了调度者。',
+                  { type: 'strong', text: '参考文献' },
+                  '[1]　Chan S, Luk T, Hong Y. Electromyographic analysis of Tai Chi Chuan: a pilot study. https://scispace.com/pdf/electromyographic-analysis-of-tai-chi-chuan-a-pilot-study-3fik8u514i.pdf',
+                  '[2]　周雪竹. 养生太极桩功对健康人背腹部核心肌群表面肌电变化的研究[D]. 沈阳：辽宁中医药大学, 2019. https://search.napstic.cn/literature/degree/0620210600034059',
+                  '[3]　Continuum linking bone and myofascial bag for global and local body movement control: a scoping review. http://www.shturl.cc/f35bbc3f9227e681c1c50d2831031de7',
+                  '[4]　Zugel M, et al. Not merely a protective packing organ? A review of fascia and its force transmission capacity. Journal of Applied Physiology, 2018. https://journals.physiology.org/doi/full/10.1152/japplphysiol.00565.2017',
+                  '[5]　Maas H, et al. Force transmission between synergistic skeletal muscles through connective tissue linkages. https://research.vu.nl/ws/portalfiles/portal/2893616/261734.pdf',
+                  '[6]　Biotensegrity and myofascial chains: a global approach to an integrated kinetic chain. https://daneshyari.com/article/preview/8516106.pdf',
+                  '[7]　太极拳“听劲”概念诠释、理论逻辑和实践理路[J]. 南京体育学院学报, 2023. https://ntxb.nipes.cn/tyxyj/njtyxyxbsk/article/abstract/20230205?st=article_issue',
+                  '[8]　太极推手各阶段技术动作的表面肌电特征[J]. 北京体育大学学报, 2010. http://www.shturl.cc/c78f48030bbef99a03cc8c2469ca87c11',
+                  '[9]　Tai Chi training\'s effect on lower extremity muscle co-contraction during single- and dual-task gait. PLOS ONE, 2021. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0242963',
+                  '[10]　Effects of 16-week tai chi practice on sit-to-stand performance and lower-limb neuromuscular control strategies in community-dwelling older adults. Frontiers in Physiology, 2025. https://public-pages-files-2025.frontiersin.org/journals/physiology/articles/10.3389/fphys.2025.1681591/pdf',
+                  '[11]　祛魅与返魅：太极拳技击的理性审视[J]. 成都体育学院学报, 2024. https://cdtyxb.cdsu.edu.cn/cdtyxyxb/cn/article/pdf/preview/10.15942/j.jcsu.2024.02.008.pdf',
+                ],
+              },
+            ],
+          },
         ],
       },
     ];
@@ -995,7 +1083,7 @@
           const meta = section.key === 'literature' ? literatureWrittenLine(note) : (note.date || '');
           return `
           <a href="${noteHash(note.id)}" data-lit-note="${note.id}" class="block text-left bg-white border border-hairline rounded-2xl p-5 sm:p-6 hover:border-trailOrange transition-colors group">
-            <p class="font-mono text-[11px] text-slateInk mb-2">${escapeHtml(meta)}</p>
+            ${meta ? `<p class="font-mono text-[11px] text-slateInk mb-2">${escapeHtml(meta)}</p>` : ''}
             <h3 class="font-serif text-lg font-bold text-ink group-hover:text-trailOrange">${escapeHtml(note.title)}</h3>
             ${note.excerpt ? `<p class="text-sm text-slateInk mt-2 leading-relaxed line-clamp-2">${escapeHtml(note.excerpt)}</p>` : ''}
             <p class="mt-3 font-mono text-[11px] text-slateInk">阅读 ${noteStats(note.id).views} · 赞 ${noteStats(note.id).likes}</p>
@@ -1354,10 +1442,18 @@
               const imgClass = block.kind === 'qr' ? 'w-32 h-32 bg-white' : 'w-full rounded-xl';
               return `<figure><img src="${escapeHtml(block.src)}" alt="${escapeHtml(block.alt || '')}" class="${imgClass}">${caption}</figure>`;
             }
+            if (block && block.type === 'table') {
+              const headers = (block.headers || []).map((cell) => `<th class="border border-hairline bg-paper px-3 py-2 text-left font-sans text-sm font-bold text-ink">${escapeHtml(cell)}</th>`).join('');
+              const rows = (block.rows || []).map((row) => `<tr>${row.map((cell) => `<td class="border border-hairline px-3 py-2 align-top text-sm leading-relaxed">${escapeHtml(cell)}</td>`).join('')}</tr>`).join('');
+              return `<div class="overflow-x-auto"><table class="w-full min-w-[36rem] border-collapse"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table></div>`;
+            }
             if (block && block.type === 'strong') {
               return `<p class="font-sans font-bold text-ink">${escapeHtml(block.text || '')}</p>`;
             }
-            return `<p>${escapeHtml(typeof block === 'string' ? block : (block.text || ''))}</p>`;
+            if (block && block.type === 'subtitle') {
+              return `<p class="font-serif text-lg text-slateInk">${escapeHtml(block.text || '')}</p>`;
+            }
+            return `<p>${linkifyNoteText(typeof block === 'string' ? block : (block.text || ''))}</p>`;
           }).join('')}
         </div>
         <div class="mt-10 pt-6 border-t border-hairline flex items-center justify-between text-xs font-mono text-slateInk">
@@ -1686,6 +1782,10 @@
         '"': '&quot;',
         "'": '&#39;',
       }[ch]));
+    }
+
+    function linkifyNoteText(value) {
+      return escapeHtml(value).replace(/https?:\/\/[^\s<]+/g, (url) => `<a href="${url}" target="_blank" rel="noopener noreferrer" class="underline break-all">${url}</a>`);
     }
 
     function readStore(key) {
