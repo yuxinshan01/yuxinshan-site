@@ -214,6 +214,8 @@
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">武学世界</h2>
         </div>
       </div>
+
+      <div id="martialStage"></div>
     </section>
 
     <!-- ==================== 6. 私密日记（Private Journal） ==================== -->
@@ -857,6 +859,16 @@
           { id: 'babylonia-talmud', title: 'Babylonia Talmud 研究', notes: [] },
         ],
       },
+      {
+        key: 'martial',
+        stageId: 'martialStage',
+        label: '武学世界',
+        pieceName: '',
+        path: [],
+        boards: [
+          { id: 'taijiquan', title: '太极拳', notes: [] },
+        ],
+      },
     ];
 
     function findReadingNode(section, id, nodes = section.boards) {
@@ -940,18 +952,19 @@
     }
 
     function updateReadingSectionHeading(section) {
-      const pieceName = section.pieceName || '阅读笔记';
+      const pieceName = section.pieceName ?? '阅读笔记';
+      if (!pieceName) return;
       setSectionHeadingCount(`${section.key}Heading`, section.label, `（${readingSectionPieceCount(section)} 篇${pieceName}）`);
     }
 
     function readingBoardCard(node, pieceName) {
       const detail = node.children
         ? node.children.map((child) => child.title).join(' · ')
-        : `${readingNodePieceCount(node)} 篇${pieceName}`;
+        : (pieceName ? `${readingNodePieceCount(node)} 篇${pieceName}` : '');
       return `
         <button type="button" data-lit-enter="${node.id}" class="text-left bg-white border border-hairline rounded-2xl p-6 sm:p-8 hover:border-trailOrange transition-colors group">
           <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink group-hover:text-trailOrange">${node.title}</h3>
-          <p class="text-sm text-slateInk mt-3 leading-relaxed">${detail}</p>
+          ${detail ? `<p class="text-sm text-slateInk mt-3 leading-relaxed">${detail}</p>` : ''}
           <span class="inline-block mt-5 text-xs font-medium text-ink group-hover:text-trailOrange">进入</span>
         </button>
       `;
@@ -961,7 +974,7 @@
       updateReadingSectionHeading(section);
       const stage = document.getElementById(section.stageId);
       if (!stage) return;
-      const pieceName = section.pieceName || '阅读笔记';
+      const pieceName = section.pieceName ?? '阅读笔记';
       const current = section.path.length ? findReadingNode(section, section.path[section.path.length - 1]) : null;
       const crumbs = section.path.map((id) => findReadingNode(section, id)).filter(Boolean);
       const back = section.path.length
@@ -976,7 +989,7 @@
       } else if (current.children) {
         body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${current.children.map((node) => readingBoardCard(node, pieceName)).join('')}</div>`;
       } else if (!current.notes || current.notes.length === 0) {
-        body = `<div class="bg-white border border-dashed border-hairline rounded-2xl p-10 text-sm text-slateInk">这一板块还没有${pieceName}。</div>`;
+        body = `<div class="bg-white border border-dashed border-hairline rounded-2xl p-10 text-sm text-slateInk">这一板块还没有${pieceName || '内容'}。</div>`;
       } else {
         body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${current.notes.map((note) => {
           const meta = section.key === 'literature' ? literatureWrittenLine(note) : (note.date || '');
