@@ -169,7 +169,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-trailOrange mb-1">01 / PHILOSOPHY</p>
-          <h2 id="philosophyHeading" class="font-serif text-2xl sm:text-3xl font-bold text-ink">哲学研究<span class="ml-1.5 align-baseline font-sans text-sm sm:text-base font-normal tracking-normal text-slateInk">（2 篇学习笔记）</span></h2>
+          <h2 id="philosophyHeading" class="font-serif text-2xl sm:text-3xl font-bold text-ink">哲学研究<span class="ml-1.5 align-baseline font-sans text-sm sm:text-base font-normal tracking-normal text-slateInk">（3 篇学习笔记）</span></h2>
           <p class="text-xs sm:text-sm text-slateInk mt-2 max-w-md">点开一个子栏目，阅读学习笔记。</p>
         </div>
       </div>
@@ -883,6 +883,29 @@
             title: '《庄子》',
             notes: [
               {
+                id: 'mengxing-hudie',
+                title: '梦醒时分，庄周的蝴蝶落在宗喀巴大师的手上',
+                date: '2027年1月1日',
+                city: '上海',
+                excerpt: '庄周的蝴蝶原典出自《庄子・内篇・齐物论》。',
+                content: [
+                  '庄周的蝴蝶原典出自《庄子・内篇・齐物论》。',
+                  '这个寓言很短： “昔者庄周梦为胡蝶，栩栩然胡蝶也，自喻适志与！不知周也。俄然觉，则蘧蘧然周也。不知周之梦为胡蝶与，胡蝶之梦为周与？周与胡蝶，则必有分矣。此之谓物化。”',
+                  '简言之：庄周曾梦见自己化为蝴蝶，翩翩飞舞，心情愉快无比。梦中的蝴蝶固然不知道自己是庄周的化身。梦醒之后，庄周不再是翩翩飞舞的小蝴蝶，重新变回了老腊肉的庄周。刚才是庄周在梦中化为了蝴蝶，还是蝴蝶在梦中变成了庄周？庄周和蝴蝶肯定是有所区分的。这种转变就叫做 “物化”。',
+                  '初读此文，没有体悟到什么深意。这个故事就是纯搞笑的，做个梦当真了。',
+                  '可是，在这世界上活得久了，你不觉得身边的很多人和事跟在梦境中一样吗？',
+                  '梦境中的特点是有所经历，但是无所追溯，醒来全无。',
+                  '所谓的梦醒之后的人生，不也跟在梦境中发生的一切一模一样吗？同样是有所经历，也是无法回头追溯，所谓过往不可追也。',
+                  '密宗 “那洛巴六法” 当中有 “梦瑜伽” 一节。这一节的核心是告诫修行者，醒着的人生也是一场大梦。这场红尘大梦看似比较坚固，不像睡眠中的世界不堪一击而已。',
+                  '修行梦瑜伽的关键是时刻提醒自己活在梦境之中。这样人死之后进入中阴身的境界，神识才能不迷惑，才能得到解脱。神识一旦迷惑，就又要回到轮回，重新来过。这个过程苦不堪言。“六道轮回，常沉苦海，不得解脱” 。',
+                  '唯有观今世为梦，时时觉醒，不执着沉迷，不生贪嗔痴，才能保障空灵的心性。醒着的世界是立体的梦。梦就是中阴的预演。梦里仍能做主，临终中阴才容易认出自心光明。',
+                  '《庄子》成书于大约公元前 320 年。那洛巴六法成熟于公元 1400 年前后，相差约 1500 年。庄子的蝴蝶从梦中飞走，飞了整整 15 个世纪之后，落在了宗喀巴大师的手上。',
+                  '庄周梦蝶的故事大有深意。无论是诞生在中国中原战国时期的庄子思想，还是诞生在西域高原的藏传密宗一派，都深刻地指出了人生如梦、昼夜不二的深刻道理。',
+                  '梦的实质是临时性的、不究竟的、不牢固的、时刻变化的、不能永恒的瞬间。现实生活具备梦的一切特征。所有的人都活在“春秋大梦”之中。',
+                  '愿你在梦中精彩地活着，记得回家的路。',
+                ],
+              },
+              {
                 id: 'weizhu-dazongshi',
                 title: '崂山蔚竹观里的大宗师-庄子《大宗师》',
                 date: '2026年12月6日',
@@ -1156,7 +1179,7 @@
         body = `<div class="bg-white border border-dashed border-hairline rounded-2xl p-10 text-sm text-slateInk">这一板块还没有${pieceName || '内容'}。</div>`;
       } else {
         body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${current.notes.map((note) => {
-          const meta = section.key === 'literature' ? literatureWrittenLine(note) : (note.date || '');
+          const meta = (section.key === 'literature' || note.city) ? literatureWrittenLine(note) : (note.date || '');
           return `
           <a href="${noteHash(note.id)}" data-lit-note="${note.id}" class="block text-left bg-white border border-hairline rounded-2xl p-5 sm:p-6 hover:border-trailOrange transition-colors group">
             ${meta ? `<p class="font-mono text-[11px] text-slateInk mb-2">${escapeHtml(meta)}</p>` : ''}
@@ -1498,7 +1521,7 @@
       modal.dataset.noteId = note.id;
       document.title = `${note.title} · 梦里不知身是客`;
       const located = findNoteById(note.id);
-      const written = located && located.sectionKey === 'literature' ? literatureWrittenLine(note) : '';
+      const written = located && (located.sectionKey === 'literature' || note.city) ? literatureWrittenLine(note) : '';
       document.getElementById('modalArticleTag').textContent = `${board.title}${note.date ? ` · ${note.date}` : ''}`;
       document.getElementById('modalArticleBody').innerHTML = `
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug ${written ? 'mb-2' : 'mb-4'}">${escapeHtml(note.title)}</h2>
